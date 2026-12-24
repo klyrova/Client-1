@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core brand palette extracted from Arthaprakriya Advisors LLP design */
+  --color-navy: #0d1b2a;
+  --color-navy-hover: #16293e;
+  --color-navy-deep: #09131f;
+
+  --color-gold: #f2a91e;
+  --color-gold-hover: #dd9712;
+  --color-gold-soft: #fdf3df;
+  --color-gold-border: #f0dec0;
+
+  --color-canvas: #f9f8f5;
+  --color-surface: #ffffff;
+  --color-marquee: #fbf2e1;
+  --color-marquee-border: #ede0c6;
+
+  --color-line: #e6e3dc;
+  --color-line-subtle: #eeece6;
+
+  --color-ink: #0d1b2a;
+  --color-ink-muted: #4b5968;
+  --color-ink-subtle: #647180;
+
+  /* Typography */
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Consistent radii */
+  --radius-card: 0.875rem;
+  --radius-control: 0.5rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+:root {
+  --ap-motion-fast: 150ms;
+  --ap-motion-enter: 220ms;
+  --ap-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ap-ease-fast: ease-out;
+}
+
+@keyframes ap-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ap-marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: max-content;
+  animation: ap-marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.ap-marquee-track-slow {
+  animation-duration: 42s;
+}
+
+.ap-marquee-group[data-paused='true'] .ap-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ap-marquee-group:hover .ap-marquee-track,
+  .ap-marquee-group:focus-within .ap-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Soft page fade-in */
+@keyframes ap-page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ap-page-enter {
+  animation: ap-page-fade-in var(--ap-motion-enter) var(--ap-ease-enter) both;
+}
+
+/* Scroll reveal: fade + rise 12px, once only */
+.ap-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity var(--ap-motion-enter) var(--ap-ease-enter),
+    transform var(--ap-motion-enter) var(--ap-ease-enter);
+  transition-delay: var(--ap-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.ap-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Cards: subtle lift + softer shadow on hover (mouse devices) */
+.ap-card-hover {
+  transition:
+    transform var(--ap-motion-fast) var(--ap-ease-fast),
+    box-shadow var(--ap-motion-fast) var(--ap-ease-fast),
+    border-color var(--ap-motion-fast) var(--ap-ease-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ap-card-hover:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 8px 20px -12px rgba(13, 27, 42, 0.18), 0 2px 6px -2px rgba(13, 27, 42, 0.08);
+  }
+}
+
+/* Buttons: gentle press effect */
+.ap-btn {
+  transition:
+    transform var(--ap-motion-fast) var(--ap-ease-fast),
+    background-color var(--ap-motion-fast) var(--ap-ease-fast),
+    border-color var(--ap-motion-fast) var(--ap-ease-fast),
+    color var(--ap-motion-fast) var(--ap-ease-fast),
+    opacity var(--ap-motion-fast) var(--ap-ease-fast);
+}
+
+.ap-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Table rows: soft hover highlight */
+.ap-row-hover {
+  transition: background-color var(--ap-motion-fast) var(--ap-ease-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ap-row-hover:hover {
+    background-color: rgba(249, 248, 245, 0.85);
+  }
+}
+
+/* Smooth focus transitions for inputs & selects */
+.ap-input-focus {
+  transition:
+    border-color var(--ap-motion-fast) var(--ap-ease-fast),
+    box-shadow var(--ap-motion-fast) var(--ap-ease-fast),
+    background-color var(--ap-motion-fast) var(--ap-ease-fast);
+}
+
+/* Mobile menu, dropdown, modal, and toast open/close animations */
+@keyframes ap-surface-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ap-surface-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.98);
+  }
+}
+
+.ap-menu-enter {
+  animation: ap-surface-in var(--ap-motion-enter) var(--ap-ease-enter) both;
+  transform-origin: top center;
+}
+
+.ap-menu-exit {
+  animation: ap-surface-out var(--ap-motion-fast) var(--ap-ease-fast) both;
+  transform-origin: top center;
+}
+
+.ap-dropdown-enter {
+  animation: ap-surface-in var(--ap-motion-enter) var(--ap-ease-enter) both;
+  transform-origin: top right;
+}
+
+.ap-dropdown-exit {
+  animation: ap-surface-out var(--ap-motion-fast) var(--ap-ease-fast) both;
+  transform-origin: top right;
+}
+
+@keyframes ap-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ap-modal-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+}
+
+.ap-modal-enter {
+  animation: ap-modal-in var(--ap-motion-enter) var(--ap-ease-enter) both;
+}
+
+.ap-modal-exit {
+  animation: ap-modal-out var(--ap-motion-fast) var(--ap-ease-fast) both;
+}
+
+@keyframes ap-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ap-toast-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+.ap-toast-enter {
+  animation: ap-toast-in var(--ap-motion-enter) var(--ap-ease-enter) both;
+}
+
+.ap-toast-exit {
+  animation: ap-toast-out var(--ap-motion-fast) var(--ap-ease-fast) both;
+}
+
+/* Sliding active tab indicator */
+.ap-tab-indicator {
+  transition:
+    transform var(--ap-motion-enter) var(--ap-ease-enter),
+    width var(--ap-motion-enter) var(--ap-ease-enter),
+    height var(--ap-motion-enter) var(--ap-ease-enter),
+    opacity var(--ap-motion-fast) var(--ap-ease-fast);
+  will-change: transform;
+}
+
+/* Single short shake for admin notification bell */
+@keyframes ap-bell-shake {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-12deg); }
+  45% { transform: rotate(10deg); }
+  70% { transform: rotate(-6deg); }
+  90% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.ap-bell-shake {
+  animation: ap-bell-shake 420ms var(--ap-ease-enter) 1;
+  transform-origin: top center;
+}
+
+/* Calm skeleton loading shimmer */
+@keyframes ap-skeleton-shimmer {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.ap-skeleton {
+  animation: ap-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Gentle subtle content switch fade */
+@keyframes ap-tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ap-tab-panel-enter {
+  animation: ap-tab-panel-in var(--ap-motion-enter) var(--ap-ease-enter) both;
+}
+
+@keyframes ap-intro-hold-and-exit {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0.96;
+  }
+}
+
+.ap-intro-curtain {
+  animation: ap-intro-hold-and-exit 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ap-page-enter,
+  .ap-menu-enter,
+  .ap-menu-exit,
+  .ap-dropdown-enter,
+  .ap-dropdown-exit,
+  .ap-modal-enter,
+  .ap-modal-exit,
+  .ap-toast-enter,
+  .ap-toast-exit,
+  .ap-tab-panel-enter,
+  .ap-bell-shake,
+  .ap-skeleton,
+  .ap-marquee-track {
+    animation: none !important;
+  }
+
+  .ap-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ap-card-hover,
+  .ap-btn,
+  .ap-row-hover,
+  .ap-input-focus,
+  .ap-tab-indicator {
+    transition: none !important;
+  }
+
+  .ap-card-hover:hover,
+  .ap-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  .ap-intro-curtain {
+    animation: none;
+    display: none;
+  }
+}

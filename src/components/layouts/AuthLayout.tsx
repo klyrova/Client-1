@@ -1,0 +1,293 @@
+import { useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Menu, ShieldCheck, Users, X } from 'lucide-react';
+import { BrandMark } from '../BrandMark';
+
+function getPanelCopy(pathname: string) {
+  if (pathname.startsWith('/signup')) {
+    return {
+      description:
+        'Create your free student or parent account to compare colleges, view fee structures, and request personalised counselling.',
+      noteTitle: 'Built for students & parents',
+      noteBody:
+        'Parents and students can collaborate on college shortlists and counselling sessions together.',
+      Icon: Users,
+    };
+  }
+  if (pathname.startsWith('/forgot-password')) {
+    return {
+      description:
+        'We will send a secure password reset link to your registered email address so you can get back to your shortlist.',
+      noteTitle: 'Account recovery',
+      noteBody: 'Use the email address you registered with to receive your reset link.',
+      Icon: ShieldCheck,
+    };
+  }
+  if (pathname.startsWith('/reset-password')) {
+    return {
+      description:
+        'Choose a new password for your Arthaprakriya account to continue exploring colleges and counselling.',
+      noteTitle: 'Password tips',
+      noteBody: 'Use at least 8 characters with a mix of letters and numbers.',
+      Icon: ShieldCheck,
+    };
+  }
+  return {
+    description:
+      'Access fee structures, eligibility criteria, saved shortlists, and one-on-one counselling across India.',
+    noteTitle: 'Student-first & transparent',
+    noteBody: 'Trusted by students and parents for calm, structured admissions guidance.',
+    Icon: ShieldCheck,
+  };
+}
+
+export function AuthLayout() {
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const copy = getPanelCopy(pathname);
+  const NoteIcon = copy.Icon;
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      <header className="sticky top-0 z-40 bg-navy text-white">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 md:gap-5 md:px-6">
+          <Link to="/" className="inline-flex min-h-[44px] min-w-0 items-center gap-2.5 md:min-h-0">
+            <BrandMark className="h-8 w-8 shrink-0" />
+            <span className="truncate font-display text-sm font-bold tracking-tight text-white">
+              Arthaprakriya Advisors LLP
+            </span>
+          </Link>
+
+          <nav className="hidden shrink-0 items-center gap-5 text-sm font-medium text-white/80 md:flex lg:gap-6">
+            <Link to="/" className="hover:text-white">
+              Home
+            </Link>
+            <Link to="/courses" className="hover:text-white">
+              Courses
+            </Link>
+            <Link to="/colleges" className="hover:text-white">
+              Colleges
+            </Link>
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-4 md:flex">
+            <Link to="/login" className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white">
+              Login
+            </Link>
+            <Link
+              to="/signup"
+              className="whitespace-nowrap rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-navy hover:bg-gold-hover"
+            >
+              Sign up
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 md:hidden"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-navy-deep px-4 py-3 md:hidden"
+          >
+            <div className="flex flex-col gap-0.5">
+              <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+              >
+                Home
+              </Link>
+              <Link
+                to="/courses"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+              >
+                Courses
+              </Link>
+              <Link
+                to="/colleges"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+              >
+                Colleges
+              </Link>
+              <div className="mt-2 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3">
+                <Link
+                  to="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/25 px-4 py-2 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-white"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-navy hover:bg-gold-hover"
+                >
+                  Sign up
+                </Link>
+              </div>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <main className="flex min-w-0 flex-1 items-start justify-center px-4 py-6 md:items-center md:px-6 md:py-10 lg:py-14">
+        <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-surface shadow-sm md:grid-cols-12">
+          {/* Left brand panel (compact top strip on mobile) */}
+          <div className="flex min-w-0 flex-col justify-between bg-navy p-5 text-white md:col-span-5 md:p-9">
+            <div>
+              <Link to="/" className="inline-flex min-h-[44px] items-center gap-2.5 md:min-h-0">
+                <BrandMark className="h-8 w-8 md:h-9 md:w-9" />
+                <span className="font-display text-sm font-bold text-white">
+                  Arthaprakriya Advisors LLP
+                </span>
+              </Link>
+
+              <h2 className="mt-4 font-display text-xl leading-tight font-bold tracking-tight text-white md:mt-8 md:text-[26px]">
+                Clear guidance for choosing the right college and course.
+              </h2>
+
+              <p className="mt-4 hidden text-sm leading-relaxed text-white/75 md:block">
+                {copy.description}
+              </p>
+            </div>
+
+            <div className="mt-3 md:mt-10 md:border-t md:border-white/15 md:pt-5">
+              <p className="flex items-center gap-2 text-xs font-semibold text-gold">
+                <NoteIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{copy.noteTitle}</span>
+              </p>
+              <p className="mt-1.5 hidden text-xs leading-relaxed text-white/70 md:block">
+                {copy.noteBody}
+              </p>
+            </div>
+          </div>
+
+          {/* Right form panel */}
+          <div className="min-w-0 p-5 md:col-span-7 md:p-9">
+            <Outlet />
+          </div>
+        </div>
+      </main>
+
+      {/* Stacked mobile footer matching PDF */}
+      <footer className="bg-navy text-white md:hidden">
+        <div className="mx-auto w-full max-w-6xl px-5 py-10">
+          <div className="grid grid-cols-1 gap-8">
+            <div className="space-y-3">
+              <Link to="/" className="inline-flex min-h-[44px] items-center gap-2.5">
+                <BrandMark className="h-8 w-8 shrink-0" />
+                <span className="font-display text-sm font-bold text-white">
+                  Arthaprakriya Advisors LLP
+                </span>
+              </Link>
+              <p className="max-w-xs text-xs leading-relaxed text-white/70">
+                Clear guidance for choosing the right college and course.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-xs font-semibold tracking-wider text-gold uppercase">
+                Quick links
+              </h2>
+              <ul className="mt-1.5 text-sm text-white/75">
+                <li>
+                  <Link to="/" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/#top-colleges" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Top 10 Colleges
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/#choose-city" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Choose Your City
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/#counsellors" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Counsellors
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-xs font-semibold tracking-wider text-gold uppercase">
+                Explore
+              </h2>
+              <ul className="mt-1.5 text-sm text-white/75">
+                <li>
+                  <Link to="/courses" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Courses
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/colleges" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Colleges
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/saved" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Saved Colleges
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/compare" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Compare Colleges
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-xs font-semibold tracking-wider text-gold uppercase">
+                Legal &amp; privacy
+              </h2>
+              <ul className="mt-1.5 text-sm text-white/75">
+                <li>
+                  <Link to="/privacy" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/counselling" className="inline-flex min-h-[44px] items-center hover:text-white">
+                    Counselling
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-1.5 border-t border-white/10 pt-5 text-center text-xs text-white/60">
+            <p>&copy; {currentYear} Arthaprakriya Advisors LLP. All rights reserved.</p>
+            <p>Clear guidance for choosing the right college and course.</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Existing compact footer on tablet/desktop */}
+      <footer className="hidden bg-navy py-5 text-xs text-white/60 md:block">
+        <div className="mx-auto flex w-full max-w-6xl flex-row items-center justify-between gap-2 px-6">
+          <p>&copy; {currentYear} Arthaprakriya Advisors LLP. All rights reserved.</p>
+          <Link to="/privacy" className="hover:text-white">
+            Privacy Policy
+          </Link>
+        </div>
+      </footer>
+    </div>
+  );
+}
