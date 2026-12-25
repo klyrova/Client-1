@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Database, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { AnnouncementMarquee } from '../AnnouncementMarquee';
 import { BrandMark } from '../BrandMark';
+import { SupabaseConnectModal } from '../SupabaseConnectModal';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { PageTransition, Presence } from '../motion/MotionPrimitives';
 
 const baseNavItems = [
@@ -22,6 +24,7 @@ export function PublicLayout() {
   const { user, isAdmin, signOut } = useAuth();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [supabaseModalOpen, setSupabaseModalOpen] = useState(false);
 
   const navItems = user ? [...baseNavItems, ...studentNavItems] : baseNavItems;
   const currentYear = new Date().getFullYear();
@@ -68,7 +71,17 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="hidden shrink-0 items-center md:flex md:gap-2.5 lg:gap-4">
+          <div className="hidden shrink-0 items-center md:flex md:gap-2 lg:gap-3">
+            <button
+              type="button"
+              onClick={() => setSupabaseModalOpen(true)}
+              className="ap-btn inline-flex items-center gap-1.5 rounded-lg border border-white/25 px-2.5 py-1.5 text-xs font-medium text-white/90 hover:bg-white/10"
+              title="Connect Supabase"
+            >
+              <Database className={`h-3.5 w-3.5 ${isSupabaseConfigured ? 'text-emerald-400' : 'text-gold'}`} />
+              <span className="hidden xl:inline">{isSupabaseConfigured ? 'Supabase Connected' : 'Connect Supabase'}</span>
+              <span className="xl:hidden">Supabase</span>
+            </button>
             {isAdmin && (
               <Link
                 to="/admin/overview"
@@ -144,6 +157,17 @@ export function PublicLayout() {
                       Admin
                     </Link>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setSupabaseModalOpen(true);
+                    }}
+                    className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-gold hover:bg-white/5"
+                  >
+                    <Database className="h-4 w-4" />
+                    <span>{isSupabaseConfigured ? 'Supabase Connected' : 'Connect Supabase'}</span>
+                  </button>
                   {user ? (
                     <button
                       type="button"
@@ -191,102 +215,45 @@ export function PublicLayout() {
       </main>
 
       {/* Dark navy footer */}
-      <footer className="bg-navy text-white">
-        <div className="mx-auto w-full max-w-6xl px-5 py-10 md:px-6 md:py-12">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
-            <div className="space-y-3">
-              <Link to="/" className="inline-flex min-h-[44px] items-center gap-2.5 md:min-h-0">
-                <BrandMark className="h-8 w-8 shrink-0" />
+      <footer className="bg-[#070D21] text-white border-t border-white/10">
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-6 md:py-12">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <Link to="/" className="inline-flex items-center gap-2">
+                <BrandMark className="h-7 w-7 shrink-0" />
                 <span className="font-display text-sm font-bold text-white">
                   Arthaprakriya Advisors LLP
                 </span>
               </Link>
-              <p className="max-w-xs text-xs leading-relaxed text-white/70">
-                Clear guidance for choosing the right college and course.
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                402, Prabhat Chambers, FC Road, Pune 411004 · guidance@arthaprakriya.in
               </p>
             </div>
 
-            <div>
-              <h2 className="font-sans text-xs font-semibold tracking-wider text-gold uppercase">
-                Quick links
-              </h2>
-              <ul className="mt-1.5 space-y-0 text-sm text-white/75 md:mt-4 md:space-y-2.5">
-                <li>
-                  <Link to="/" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/#top-colleges" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Top 10 Colleges
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/#choose-city" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Choose Your City
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/#counsellors" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Counsellors
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="font-sans text-xs font-semibold tracking-wider text-gold uppercase">
-                Explore
-              </h2>
-              <ul className="mt-1.5 space-y-0 text-sm text-white/75 md:mt-4 md:space-y-2.5">
-                <li>
-                  <Link to="/courses" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Courses
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/colleges" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Colleges
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/saved" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Saved Colleges
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/compare" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Compare Colleges
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="font-sans text-xs font-semibold tracking-wider text-gold uppercase">
-                Legal &amp; privacy
-              </h2>
-              <ul className="mt-1.5 space-y-0 text-sm text-white/75 md:mt-4 md:space-y-2.5">
-                <li>
-                  <Link to="/privacy" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/counselling" className="inline-flex min-h-[44px] items-center transition-colors hover:text-white md:inline md:min-h-0">
-                    Counselling
-                  </Link>
-                </li>
-              </ul>
+            <div className="flex flex-wrap items-center gap-2 md:gap-3">
+              <Link to="/#top-colleges" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
+                Top 10
+              </Link>
+              <Link to="/#choose-city" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
+                Cities
+              </Link>
+              <Link to="/#counsellors" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
+                Counsellors
+              </Link>
+              <Link to="/privacy" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
+                Privacy
+              </Link>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-1.5 border-t border-white/10 pt-5 text-center text-xs text-white/60 md:mt-10 md:flex-row md:items-center md:justify-between md:gap-2 md:pt-6 md:text-left">
+          <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
             <p>&copy; {currentYear} Arthaprakriya Advisors LLP. All rights reserved.</p>
-            <p>Clear guidance for choosing the right college and course.</p>
+            <p>Transparent, student-first counselling.</p>
           </div>
         </div>
       </footer>
+
+      <SupabaseConnectModal isOpen={supabaseModalOpen} onClose={() => setSupabaseModalOpen(false)} />
     </div>
   );
 }
