@@ -79,8 +79,8 @@ export function TopCollegesSection({
             items={streams.map((stream) => ({ id: stream.id, label: stream.name }))}
             activeId={activeStream?.id ?? ''}
             onChange={setSelectedStreamId}
-            containerClassName="grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface p-1 shadow-xs md:flex md:flex-wrap md:items-center"
-            tabClassName="flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold md:min-h-0 md:px-4 md:text-sm"
+            containerClassName="flex max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1 shadow-xs md:flex-wrap md:overflow-visible"
+            tabClassName="flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold md:min-h-0 md:px-4 md:text-sm"
             activeTabClassName="text-white"
             inactiveTabClassName="text-ink-muted hover:text-ink"
             indicatorClassName="rounded-lg bg-navy"
@@ -89,7 +89,8 @@ export function TopCollegesSection({
       </Reveal>
 
       {/* Table card */}
-      <Reveal as="div" delayIndex={1} className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
+      <Reveal as="div" delayIndex={1} className="mt-6">
+        <div className="hidden overflow-hidden rounded-2xl border border-line bg-surface shadow-xs md:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
@@ -184,6 +185,71 @@ export function TopCollegesSection({
             </button>
           </div>
         )}
+        </div>
+
+        <div className="md:hidden">
+          {isLoading ? (
+            <div className="space-y-2.5">
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <div key={idx} className="ap-skeleton h-24 rounded-xl border border-line bg-surface" />
+              ))}
+            </div>
+          ) : rows.length === 0 ? (
+            <div className="rounded-xl border border-line bg-surface px-4 py-8 text-center text-xs text-ink-muted">
+              {!configured
+                ? 'Connect your Supabase project to load Our picks.'
+                : streams.length === 0
+                  ? 'No streams found yet.'
+                  : `No picks available yet for ${activeStream?.name ?? 'this stream'}.`}
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {displayedRows.map((row) => (
+                <article
+                  key={`${row.collegeId}-${row.rank}`}
+                  className="rounded-xl border border-line bg-surface px-3.5 py-3 shadow-[0_1px_2px_rgba(13,27,42,0.04)]"
+                >
+                  <div className="grid grid-cols-[32px_minmax(0,1fr)_auto] items-start gap-2.5">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line-subtle bg-canvas text-[11px] font-semibold text-ink-muted tabular-nums">
+                      {String(row.rank).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-[13px] leading-[1.25] font-bold text-ink">
+                        {row.name}
+                      </h3>
+                      <p className="mt-1 text-[11px] leading-4 text-ink-muted">
+                        {row.city}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/colleges/${encodeURIComponent(row.slug)}`}
+                      className="ap-btn inline-flex min-h-[44px] items-center gap-1 text-[11px] font-semibold text-ink"
+                    >
+                      View
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <p className="mt-2 border-t border-line-subtle pt-2 text-[11px] leading-4 text-ink-muted">
+                    {row.courses}
+                  </p>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {!isLoading && rows.length > 5 && (
+            <div className="pt-3 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="ap-btn inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink"
+              >
+                <span>{showAll ? 'Show fewer' : 'Know more (Show all 10)'}</span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
       </Reveal>
     </section>
   );

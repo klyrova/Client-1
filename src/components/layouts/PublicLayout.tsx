@@ -223,39 +223,52 @@ export function PublicLayout() {
 
       {/* Dark navy footer */}
       <footer className="bg-[#070D21] text-white border-t border-white/10">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-6 md:py-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <Link to="/" className="inline-flex items-center gap-2">
-                <BrandMark className="h-7 w-7 shrink-0" />
-                <span className="font-display text-sm font-bold text-white">
+        <div className="mx-auto w-full max-w-6xl px-5 py-10 md:px-6 md:pt-12 md:pb-8">
+          <div className="grid gap-8 md:grid-cols-12 md:gap-8">
+            <div className="md:col-span-3">
+              <Link to="/" className="inline-flex items-start gap-2.5">
+                <BrandMark className="h-8 w-8 shrink-0" />
+                <span className="font-display text-sm font-bold leading-tight text-white">
                   Arthaprakriya Advisors LLP
                 </span>
               </Link>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                402, Prabhat Chambers, FC Road, Pune 411004 · guidance@arthaprakriya.in
+              <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-300">
+                Clear guidance for choosing the right college and course. Transparent, student-first admissions counselling across India.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 md:gap-3">
-              <Link to="/#top-colleges" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
-                Top 10
-              </Link>
-              <Link to="/#choose-city" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
-                Cities
-              </Link>
-              <Link to="/#counsellors" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
-                Counsellors
-              </Link>
-              <Link to="/privacy" className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10">
-                Privacy
-              </Link>
+            <div className="md:col-span-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-gold">Quick links</h2>
+              <ul className="mt-3 space-y-2 text-sm text-slate-300">
+                <li><Link className="hover:text-white" to="/">Home</Link></li>
+                <li><Link className="hover:text-white" to="/#top-colleges">Top 10 Colleges</Link></li>
+                <li><Link className="hover:text-white" to="/#choose-city">Choose Your City</Link></li>
+                <li><Link className="hover:text-white" to="/#counsellors">Counsellors</Link></li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-gold">Office contact</h2>
+              <div className="mt-3 space-y-2.5 text-sm text-slate-300">
+                <p>402, Prabhat Chambers, FC Road, Pune 411004</p>
+                <p><a className="hover:text-white" href="tel:+912248901120">+91 22 4890 1120</a></p>
+                <p><a className="hover:text-white" href="mailto:guidance@arthaprakriya.in">guidance@arthaprakriya.in</a></p>
+              </div>
+            </div>
+
+            <div className="md:col-span-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-gold">Legal &amp; privacy</h2>
+              <ul className="mt-3 space-y-2 text-sm text-slate-300">
+                <li><Link className="hover:text-white" to="/privacy">Privacy Policy</Link></li>
+                <li><Link className="hover:text-white" to="/terms">Terms of Use</Link></li>
+                <li><Link className="hover:text-white" to="/ethics">Counselling Ethics Charter</Link></li>
+              </ul>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
+          <div className="mt-9 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
             <p>&copy; {currentYear} Arthaprakriya Advisors LLP. All rights reserved.</p>
-            <p>Transparent, student-first counselling.</p>
+            <p>Transparent, student-first college counselling.</p>
           </div>
         </div>
       </footer>

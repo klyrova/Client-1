@@ -109,7 +109,9 @@ export function buildTopTenForStream(
   const streamSlug = stream.slug.toLowerCase();
   const streamName = stream.name.toLowerCase();
 
-  const matching = rankRows
+  const matchingByCollege = new Map<string, TopCollegeRow>();
+
+  rankRows
     .map((row) => {
       const pickOrder = asNumber(row.our_pick_order);
       if (pickOrder === null) return null;
@@ -166,10 +168,17 @@ export function buildTopTenForStream(
       };
     })
     .filter((item): item is TopCollegeRow => item !== null)
-    .sort((a, b) => a.rank - b.rank)
-    .slice(0, 10);
+    .forEach((item) => {
+      const current = matchingByCollege.get(item.collegeId);
+      if (!current || item.rank < current.rank) {
+        matchingByCollege.set(item.collegeId, item);
+      }
+    });
 
-  return matching;
+  return Array.from(matchingByCollege.values())
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, 10)
+    .map((item, index) => ({ ...item, rank: index + 1 }));
 }
 
 export async function fetchHomePageData(): Promise<HomePageData> {
