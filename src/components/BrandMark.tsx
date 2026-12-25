@@ -4,14 +4,14 @@ interface BrandMarkProps {
   className?: string;
 }
 
-const LOGO_SRC = '/assets/aistudio/arthaprakriya-butterfly-logo_d0a01077.jpg';
+const LOGO_SRC = '/assets/aistudio/logo.png';
 
 export function BrandMark({ className = 'h-8 w-8' }: BrandMarkProps) {
   const [failed, setFailed] = useState(false);
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#f6f6f2] p-0.5 shadow-xs ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
       aria-hidden="true"
     >
       {failed ? (
