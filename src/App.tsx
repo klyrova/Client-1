@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { RequireAdmin } from './components/guards/RequireAdmin';
 import { RequireStudent } from './components/guards/RequireStudent';
@@ -33,9 +34,32 @@ import { AdminCounsellorsPage } from './pages/admin/AdminCounsellorsPage';
 import { AdminRequestsPage } from './pages/admin/AdminRequestsPage';
 import { AdminContentPage } from './pages/admin/AdminContentPage';
 
+function RouteScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    let frame = 0;
+    if (!hash) {
+      window.scrollTo(0, 0);
+    } else {
+      frame = window.requestAnimationFrame(() => {
+        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname, hash]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteScrollManager />
       <AuthProvider>
         <Routes>
           {/* Public & student routes */}

@@ -164,11 +164,11 @@ export function PublicLayout() {
                     {item.label}
                   </NavLink>
                 ))}
-                <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
+                <div className="mt-2 flex flex-col gap-2 border-t border-[#e8e6df] pt-3">
                   {isAdmin && (
                     <Link
                       to="/admin/overview"
-                      className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+                      className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#34363b] transition-colors hover:bg-[#efefec]"
                       onClick={() => setMenuOpen(false)}
                     >
                       Admin
@@ -182,7 +182,7 @@ export function PublicLayout() {
                         setMenuOpen(false);
                         void signOut();
                       }}
-                      className="ap-btn inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/25 px-4 py-2 text-sm font-medium text-white hover:bg-white/10"
+                      className="ap-btn inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#d5d7dc] px-4 py-2 text-sm font-medium text-[#34363b] transition-colors hover:bg-white"
                     >
                       Logout
                     </button>
@@ -190,14 +190,14 @@ export function PublicLayout() {
                     <div className="grid grid-cols-2 gap-2.5">
                       <Link
                         to="/login"
-                        className="ap-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/25 px-4 py-2 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-white"
+                        className="ap-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#d5d7dc] bg-white px-4 py-2 text-sm font-semibold text-[#34363b] transition-colors hover:bg-[#f2f3f5]"
                         onClick={() => setMenuOpen(false)}
                       >
                         Login
                       </Link>
                       <Link
                         to="/signup"
-                        className="ap-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-navy hover:bg-gold-hover"
+                        className="ap-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#f3a712] px-4 py-2 text-sm font-semibold text-[#17191d] transition-colors hover:bg-[#ffb51e]"
                         onClick={() => setMenuOpen(false)}
                       >
                         Sign up

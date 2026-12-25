@@ -50,89 +50,101 @@ export function AuthLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      <header className="sticky top-0 z-40 bg-navy text-white">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 md:gap-5 md:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#e8e6df] bg-[#fdfcf8]/95 text-[#1b1d20] backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
           <Link to="/" className="inline-flex min-h-[44px] min-w-0 items-center gap-2.5 md:min-h-0">
-            <BrandMark className="h-8 w-8 shrink-0" />
-            <span className="truncate font-display text-sm font-bold tracking-tight text-white">
-              Arthaprakriya Advisors LLP
+            <BrandMark className="h-9 w-9 shrink-0" />
+            <span className="font-display text-xs leading-[1.05] font-bold tracking-tight text-[#242629] sm:text-sm">
+              <span className="block">Arthaprakriya</span>
+              <span className="mt-1 block text-[8px] font-medium tracking-normal text-[#575a60] sm:text-[9px]">
+                Advisors LLP
+              </span>
             </span>
           </Link>
 
-          <nav className="hidden shrink-0 items-center gap-5 text-sm font-medium text-white/80 md:flex lg:gap-6">
-            <Link to="/" className="hover:text-white">
+          <nav className="hidden items-center rounded-full border border-[#cbcdd2] bg-white p-1 shadow-[0_2px_12px_rgba(20,24,32,0.05)] md:flex">
+            <Link to="/" className="rounded-full px-4 py-2 text-xs font-semibold text-[#5f6269] transition-colors hover:bg-[#f1f2f4] hover:text-[#111827]">
               Home
             </Link>
-            <Link to="/courses" className="hover:text-white">
-              Courses
-            </Link>
-            <Link to="/colleges" className="hover:text-white">
+            <Link to="/colleges" className="rounded-full px-4 py-2 text-xs font-semibold text-[#5f6269] transition-colors hover:bg-[#f1f2f4] hover:text-[#111827]">
               Colleges
+            </Link>
+            <Link to="/courses" className="rounded-full px-4 py-2 text-xs font-semibold text-[#5f6269] transition-colors hover:bg-[#f1f2f4] hover:text-[#111827]">
+              Courses
             </Link>
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-4 md:flex">
-            <Link to="/login" className="whitespace-nowrap text-sm font-medium text-white/90 hover:text-white">
+          <div className="hidden shrink-0 items-center gap-2.5 md:flex">
+            <Link to="/login" className="whitespace-nowrap px-2 text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827]">
               Login
             </Link>
             <Link
               to="/signup"
-              className="whitespace-nowrap rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-navy hover:bg-gold-hover"
+              className="whitespace-nowrap rounded-full bg-[#f3a712] px-5 py-2.5 text-sm font-bold text-[#17191d] shadow-[0_5px_16px_rgba(243,167,18,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb51e]"
             >
-              Sign up
+              Sign up →
             </Link>
           </div>
 
-          <button
-            type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 md:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <Link
+              to="/signup"
+              className="whitespace-nowrap rounded-full bg-[#f3a712] px-4 py-2 text-sm font-bold text-[#17191d]"
+              onClick={() => setMenuOpen(false)}
+            >
+              Sign up →
+            </Link>
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#dedfe3] bg-white text-[#34363b] transition-colors hover:bg-[#f2f3f5] md:hidden"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-navy-deep px-4 py-3 md:hidden"
+            className="max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-[#ecebe6] bg-[#fdfcf8] px-4 py-3 text-[#34363b] md:hidden"
           >
             <div className="flex flex-col gap-0.5">
               <Link
                 to="/"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#34363b] transition-colors hover:bg-[#efefec]"
               >
                 Home
               </Link>
               <Link
                 to="/courses"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#34363b] transition-colors hover:bg-[#efefec]"
               >
                 Courses
               </Link>
               <Link
                 to="/colleges"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-white"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#34363b] transition-colors hover:bg-[#efefec]"
               >
                 Colleges
               </Link>
-              <div className="mt-2 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3">
+              <div className="mt-2 grid grid-cols-2 gap-2.5 border-t border-[#e8e6df] pt-3">
                 <Link
                   to="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/25 px-4 py-2 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-white"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#d5d7dc] bg-white px-4 py-2 text-sm font-semibold text-[#34363b] transition-colors hover:bg-[#f2f3f5]"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-navy hover:bg-gold-hover"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#f3a712] px-4 py-2 text-sm font-semibold text-[#17191d] transition-colors hover:bg-[#ffb51e]"
                 >
                   Sign up
                 </Link>

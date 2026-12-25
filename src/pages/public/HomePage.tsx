@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { IntroCurtain } from '../../components/IntroCurtain';
 import { CollegeLogoMarquee } from '../../components/home/CollegeLogoMarquee';
 import { CounsellorsSection } from '../../components/home/CounsellorsSection';
@@ -24,7 +23,6 @@ const INITIAL_DATA: HomePageData = {
 };
 
 export function HomePage() {
-  const { hash } = useLocation();
   const [data, setData] = useState<HomePageData>(INITIAL_DATA);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -47,15 +45,6 @@ export function HomePage() {
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => {
-    if (!hash) return;
-    const id = hash.replace('#', '');
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [hash]);
 
   return (
     <>
