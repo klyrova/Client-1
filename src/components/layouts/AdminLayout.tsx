@@ -31,8 +31,8 @@ export function AdminLayout() {
   }, [sidebarOpen]);
 
   const handleLogout = async () => {
-    await signOut();
-    navigate('/admin/login', { replace: true });
+    const signedOut = await signOut();
+    if (signedOut) navigate('/admin/login', { replace: true });
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>

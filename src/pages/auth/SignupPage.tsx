@@ -2,12 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Eye, EyeOff, MailCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { getSafeRedirectPath } from '../../lib/navigation';
 import { supabase } from '../../lib/supabase';
 
 export function SignupPage() {
   const location = useLocation();
   const { isConfigured } = useAuth();
+  const toast = useToast();
 
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -59,7 +61,7 @@ export function SignupPage() {
 
     setSubmitting(true);
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
@@ -74,15 +76,29 @@ export function SignupPage() {
         },
       });
 
-      if (signUpError) {
-        setError(signUpError.message);
+      if (
+        signUpError ||
+        !data.user ||
+        (Array.isArray(data.user.identities) && data.user.identities.length === 0)
+      ) {
+        const message =
+          signUpError?.message ??
+          'Could not create your account. If you already have an account, please log in.';
+        setError(message);
+        toast.error(message);
         setSubmitting(false);
         return;
       }
 
+      toast.success('Account Created Successfully!');
       setSuccess(true);
-    } catch {
-      setError('Unable to create your account right now. Please try again.');
+    } catch (signUpError) {
+      const message =
+        signUpError instanceof Error
+          ? signUpError.message
+          : 'Unable to create your account right now. Please try again.';
+      setError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }

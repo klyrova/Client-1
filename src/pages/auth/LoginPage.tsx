@@ -6,6 +6,7 @@ import {
   INACTIVE_ACCOUNT_MESSAGE,
   useAuth,
 } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { getSafeRedirectPath } from '../../lib/navigation';
 import { supabase } from '../../lib/supabase';
 
@@ -13,6 +14,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { authMessage, clearAuthMessage, setAuthMessage, isConfigured } = useAuth();
+  const toast = useToast();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -43,7 +45,14 @@ export function LoginPage() {
       });
 
       if (signInError || !data.user) {
-        setError(signInError?.message ?? 'Invalid email or password.');
+        const isInvalidCredentials =
+          signInError?.code === 'invalid_credentials' ||
+          signInError?.message === 'Invalid login credentials';
+        const message = isInvalidCredentials
+          ? 'Invalid email or password.'
+          : signInError?.message ?? 'Invalid email or password.';
+        setError(message);
+        toast.error(message);
         setSubmitting(false);
         return;
       }
@@ -56,9 +65,21 @@ export function LoginPage() {
         return;
       }
 
+      const metadataName = data.user.user_metadata?.full_name;
+      const userName =
+        status.fullName ||
+        (typeof metadataName === 'string' ? metadataName.trim() : '') ||
+        data.user.email?.split('@')[0] ||
+        'there';
+      toast.success(`Welcome Back, ${userName}!`);
       navigate(returnTo, { replace: true });
-    } catch {
-      setError('Unable to log in right now. Please try again.');
+    } catch (loginError) {
+      const message =
+        loginError instanceof Error
+          ? loginError.message
+          : 'Unable to log in right now. Please try again.';
+      setError(message);
+      toast.error(message);
       setSubmitting(false);
     }
   };

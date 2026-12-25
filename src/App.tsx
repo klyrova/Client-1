@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import { RequireAdmin } from './components/guards/RequireAdmin';
 import { RequireStudent } from './components/guards/RequireStudent';
 import { AdminLayout } from './components/layouts/AdminLayout';
@@ -60,8 +61,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <RouteScrollManager />
-      <AuthProvider>
-        <Routes>
+      <ToastProvider>
+        <AuthProvider>
+          <Routes>
           {/* Public & student routes */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
@@ -116,8 +118,9 @@ export default function App() {
               <Route path="/admin/content" element={<AdminContentPage />} />
             </Route>
           </Route>
-        </Routes>
-      </AuthProvider>
+          </Routes>
+        </AuthProvider>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

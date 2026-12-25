@@ -6,6 +6,7 @@ import {
   INACTIVE_ACCOUNT_MESSAGE,
   useAuth,
 } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { getSafeRedirectPath } from '../../lib/navigation';
 import { supabase } from '../../lib/supabase';
 
@@ -13,6 +14,7 @@ export function AdminLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { authMessage, clearAuthMessage, setAuthMessage, isConfigured } = useAuth();
+  const toast = useToast();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,7 +48,14 @@ export function AdminLoginPage() {
       });
 
       if (signInError || !data.user) {
-        setError(signInError?.message ?? 'Invalid email or password.');
+        const isInvalidCredentials =
+          signInError?.code === 'invalid_credentials' ||
+          signInError?.message === 'Invalid login credentials';
+        const message = isInvalidCredentials
+          ? 'Invalid email or password.'
+          : signInError?.message ?? 'Invalid email or password.';
+        setError(message);
+        toast.error(message);
         setSubmitting(false);
         return;
       }
@@ -55,20 +64,35 @@ export function AdminLoginPage() {
       if (!status.isActive) {
         await supabase.auth.signOut();
         setAuthMessage(INACTIVE_ACCOUNT_MESSAGE);
+        toast.warning(INACTIVE_ACCOUNT_MESSAGE);
         setSubmitting(false);
         return;
       }
 
       if (status.role !== 'admin') {
         await supabase.auth.signOut();
-        setError('Access denied. Only administrator accounts can sign in here.');
+        const message = 'Access denied. Only administrator accounts can sign in here.';
+        setError(message);
+        toast.error(message);
         setSubmitting(false);
         return;
       }
 
+      const metadataName = data.user.user_metadata?.full_name;
+      const userName =
+        status.fullName ||
+        (typeof metadataName === 'string' ? metadataName.trim() : '') ||
+        data.user.email?.split('@')[0] ||
+        'there';
+      toast.success(`Welcome Back, ${userName}!`);
       navigate(returnTo, { replace: true });
-    } catch {
-      setError('Unable to sign in right now. Please try again.');
+    } catch (signInError) {
+      const message =
+        signInError instanceof Error
+          ? signInError.message
+          : 'Unable to sign in right now. Please try again.';
+      setError(message);
+      toast.error(message);
       setSubmitting(false);
     }
   };

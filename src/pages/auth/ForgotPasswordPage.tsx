@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, MailCheck } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
 import { supabase } from '../../lib/supabase';
 
 export function ForgotPasswordPage() {
+  const toast = useToast();
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,13 +31,20 @@ export function ForgotPasswordPage() {
 
       if (resetError) {
         setError(resetError.message);
+        toast.error(resetError.message);
         setSubmitting(false);
         return;
       }
 
+      toast.info('If an account exists for this email, we sent a password reset link.');
       setSent(true);
-    } catch {
-      setError('Unable to send reset link right now. Please try again.');
+    } catch (resetError) {
+      const message =
+        resetError instanceof Error
+          ? resetError.message
+          : 'Unable to send reset link right now. Please try again.';
+      setError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }

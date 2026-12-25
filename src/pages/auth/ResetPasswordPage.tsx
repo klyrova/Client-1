@@ -2,10 +2,12 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { supabase } from '../../lib/supabase';
 
 export function ResetPasswordPage() {
   const { session } = useAuth();
+  const toast = useToast();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -37,12 +39,19 @@ export function ResetPasswordPage() {
       const { error: updateError } = await supabase.auth.updateUser({ password });
       if (updateError) {
         setError(updateError.message);
+        toast.error(updateError.message);
         setSubmitting(false);
         return;
       }
+      toast.success('Password updated successfully.');
       setDone(true);
-    } catch {
-      setError('Unable to update password. Please request a new reset link.');
+    } catch (updateError) {
+      const message =
+        updateError instanceof Error
+          ? updateError.message
+          : 'Unable to update password. Please request a new reset link.';
+      setError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }

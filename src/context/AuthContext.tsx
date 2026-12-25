@@ -11,6 +11,7 @@ import {
 import type { Session, User } from '@supabase/supabase-js';
 import type { ProfileRole } from '../lib/database.types';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { useToast } from './ToastContext';
 
 export const INACTIVE_ACCOUNT_MESSAGE =
   'Your account is currently inactive. Please contact an administrator to restore access.';
@@ -34,7 +35,7 @@ interface AuthContextValue {
   authMessage: string | null;
   clearAuthMessage: () => void;
   setAuthMessage: (message: string | null) => void;
-  signOut: () => Promise<void>;
+  signOut: () => Promise<boolean>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -69,6 +70,7 @@ export async function fetchProfileStatus(userId: string): Promise<ProfileStatus>
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const toast = useToast();
   const [session, setSession] = useState<Session | null>(null);
   const [role, setRole] = useState<ProfileRole | null>(null);
   const [fullName, setFullName] = useState('');
@@ -155,20 +157,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const clearAuthMessage = useCallback(() => setAuthMessage(null), []);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (): Promise<boolean> => {
     if (!supabase) {
       setSession(null);
       setRole(null);
       setFullName('');
       setPhone('');
-      return;
+      return true;
     }
-    await supabase.auth.signOut();
-    setSession(null);
-    setRole(null);
-    setFullName('');
-    setPhone('');
-  }, []);
+
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        toast.error(error.message);
+        return false;
+      }
+      setSession(null);
+      setRole(null);
+      setFullName('');
+      setPhone('');
+      toast.success('You have been logged out successfully.');
+      return true;
+    } catch (signOutError) {
+      toast.error(
+        signOutError instanceof Error
+          ? signOutError.message
+          : 'Unable to log out right now. Please try again.',
+      );
+      return false;
+    }
+  }, [toast]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
