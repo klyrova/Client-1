@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom';
 import { Reveal } from '../motion/MotionPrimitives';
-import { CheckCircle2, Sparkles, Users, Award, ShieldCheck } from 'lucide-react';
+import { Sparkles, Users, Award, ShieldCheck } from 'lucide-react';
+import { HeroStrandsCanvas } from './HeroStrandsCanvas';
 
 export function HeroSection() {
   return (
-    <div className="relative bg-[#0A1128] text-white overflow-hidden">
-      {/* Background glow and subtle wave grid effect */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:24px_24px]" />
-      <div className="absolute top-0 right-0 -mt-20 -mr-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl pointer-events-none" />
+    <div className="relative bg-[#04040d] text-white overflow-hidden">
+      {/* Neon strands canvas background */}
+      <HeroStrandsCanvas />
+
+      {/* Radial scrim / gradient overlay so text holds even where fibers are brightest */}
+      <div className="absolute inset-0 bg-radial-gradient from-[#04040d]/85 via-[#04040d]/60 to-[#04040d]/85 pointer-events-none" />
 
       <section className="relative mx-auto w-full max-w-6xl px-5 pb-12 pt-8 md:px-6 md:pb-16 md:pt-12 lg:pb-20 lg:pt-16">
         <div className="grid items-center gap-8 md:gap-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 z-10">
             <Reveal as="div" immediate delayIndex={0}>
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-gold backdrop-blur-md mb-6">
                 <Sparkles className="h-3.5 w-3.5 text-gold animate-pulse" aria-hidden="true" />
@@ -20,7 +23,7 @@ export function HeroSection() {
             </Reveal>
 
             <Reveal as="div" immediate delayIndex={1}>
-              <h1 className="font-display text-[2.25rem] leading-[1.1] font-bold tracking-tight text-white md:text-[clamp(2.5rem,4.5vw,3.75rem)] md:leading-[1.08]">
+              <h1 className="font-display text-[2.25rem] leading-[1.08] font-bold tracking-tight text-white md:text-[clamp(2.5rem,4.5vw,3.75rem)]">
                 Clear guidance for choosing the right college.
               </h1>
             </Reveal>
@@ -43,13 +46,13 @@ export function HeroSection() {
                   to="/counselling"
                   className="inline-flex min-h-[46px] w-full items-center justify-center whitespace-nowrap rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/40 transition-all md:min-h-0 md:w-auto"
                 >
-                  Talk to a counsellor
+                  Talk to advisor
                 </Link>
               </div>
             </Reveal>
           </div>
 
-          <Reveal as="div" immediate delayIndex={4} className="lg:col-span-5">
+          <Reveal as="div" immediate delayIndex={4} className="lg:col-span-5 z-10">
             <div className="relative rounded-2xl border border-white/15 bg-gradient-to-b from-white/10 to-white/5 p-3 shadow-2xl backdrop-blur-xl">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-900">
                 <img
@@ -75,7 +78,7 @@ export function HeroSection() {
       </section>
 
       {/* Stats bar */}
-      <div className="border-t border-white/10 bg-[#070D21]/80 backdrop-blur-md">
+      <div className="relative z-10 border-t border-white/10 bg-[#04040d]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-4 md:px-6 md:py-5">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold/15 text-gold">
@@ -115,4 +118,3 @@ export function HeroSection() {
     </div>
   );
 }
-
