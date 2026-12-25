@@ -1,52 +1,41 @@
 import { Link } from 'react-router-dom';
 import { Reveal } from '../motion/MotionPrimitives';
+import { ArrowRight } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 pb-10 pt-8 md:px-6 md:pb-16 md:pt-12 lg:pb-20 lg:pt-16">
-      <div className="grid items-center gap-7 md:gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-6">
-          <Reveal as="div" immediate delayIndex={0}>
-            <h1 className="font-display text-[2rem] leading-[1.12] font-bold tracking-tight text-ink md:text-[clamp(2.25rem,4.1vw,3.35rem)] md:leading-[1.08]">
-              Clear guidance for choosing the right college and course.
-            </h1>
-          </Reveal>
-          <Reveal as="div" immediate delayIndex={1}>
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink-muted md:mt-5 md:text-base">
-              Structured, data-backed counselling for Indian students and parents—helping you compare cutoffs, fees, and career outcomes with calm clarity.
-            </p>
-          </Reveal>
-          <Reveal as="div" immediate delayIndex={2}>
-            <div className="mt-6 flex flex-col gap-3 md:mt-8 md:flex-row md:flex-wrap md:items-center">
-              <Link
-                to="/colleges"
-                className="ap-btn inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-lg bg-gold px-6 py-3 text-sm font-semibold text-navy shadow-xs hover:bg-gold-hover md:min-h-0 md:w-auto"
-              >
-                Explore colleges
-              </Link>
-              <Link
-                to="/counselling"
-                className="ap-btn inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-lg border border-navy/25 bg-surface px-6 py-3 text-sm font-semibold text-ink hover:border-navy hover:bg-canvas md:min-h-0 md:w-auto"
-              >
-                Talk to a counsellor
-              </Link>
-            </div>
-          </Reveal>
-        </div>
+    <div className="relative bg-[#0d1b2a] text-white py-12 md:py-20 lg:py-24">
+      <section className="mx-auto w-full max-w-4xl px-5 text-center md:px-6">
+        <Reveal as="div" immediate delayIndex={0}>
+          <h1 className="font-display text-[2.25rem] leading-[1.15] font-bold tracking-tight text-white md:text-[clamp(2.75rem,5vw,4.25rem)]">
+            Clear guidance for choosing the right <span className="text-gold">college</span> and course.
+          </h1>
+        </Reveal>
 
-        <Reveal as="div" immediate delayIndex={3} className="lg:col-span-6">
-          <div className="ap-card-hover rounded-2xl border border-line bg-surface p-2 shadow-sm md:p-2.5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-canvas">
-              <img
-                src="/assets/aistudio/front_image_4662be42.jpg"
-                alt="Student studying with focus in a library, representing clear academic guidance"
-                className="h-full w-full object-cover object-center"
-                loading="eager"
-              />
-            </div>
+        <Reveal as="div" immediate delayIndex={1}>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
+            Structured, data-backed counselling for Indian students and parents—helping you compare cutoffs, fees, and career outcomes with calm clarity.
+          </p>
+        </Reveal>
+
+        <Reveal as="div" immediate delayIndex={2}>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row md:mt-10">
+            <Link
+              to="/colleges"
+              className="ap-btn inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-md hover:bg-gold-hover transition-all"
+            >
+              Explore colleges
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/counselling"
+              className="ap-btn inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center rounded-xl border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/40 transition-all"
+            >
+              Talk to a counsellor
+            </Link>
           </div>
         </Reveal>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
