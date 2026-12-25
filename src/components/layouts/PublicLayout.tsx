@@ -72,16 +72,6 @@ export function PublicLayout() {
           </nav>
 
           <div className="hidden shrink-0 items-center md:flex md:gap-2 lg:gap-3">
-            <button
-              type="button"
-              onClick={() => setSupabaseModalOpen(true)}
-              className="ap-btn inline-flex items-center gap-1.5 rounded-lg border border-white/25 px-2.5 py-1.5 text-xs font-medium text-white/90 hover:bg-white/10"
-              title="Connect Supabase"
-            >
-              <Database className={`h-3.5 w-3.5 ${isSupabaseConfigured ? 'text-emerald-400' : 'text-gold'}`} />
-              <span className="hidden xl:inline">{isSupabaseConfigured ? 'Supabase Connected' : 'Connect Supabase'}</span>
-              <span className="xl:hidden">Supabase</span>
-            </button>
             {isAdmin && (
               <Link
                 to="/admin/overview"
@@ -157,17 +147,7 @@ export function PublicLayout() {
                       Admin
                     </Link>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setSupabaseModalOpen(true);
-                    }}
-                    className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-gold hover:bg-white/5"
-                  >
-                    <Database className="h-4 w-4" />
-                    <span>{isSupabaseConfigured ? 'Supabase Connected' : 'Connect Supabase'}</span>
-                  </button>
+
                   {user ? (
                     <button
                       type="button"

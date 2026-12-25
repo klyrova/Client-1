@@ -3,7 +3,8 @@ import { MapPin, Phone, User, Calendar, CheckCircle2 } from 'lucide-react';
 import type { CounsellorItem } from '../../lib/homeData';
 import { sanitizeTelHref } from '../../lib/media';
 import { FallbackImage } from '../FallbackImage';
-import { Reveal, SlidingTabs } from '../motion/MotionPrimitives';
+import { SlideLeft, FadeUp } from '../motion/MotionPrimitives';
+import { SlidingTabs } from '../motion/MotionPrimitives';
 import { Link } from 'react-router-dom';
 
 interface CounsellorsSectionProps {
@@ -38,7 +39,7 @@ export function CounsellorsSection({
       id="counsellors"
       className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
     >
-      <Reveal as="div" delayIndex={0} className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <SlideLeft delayIndex={0} className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2 md:gap-3">
             <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
@@ -66,7 +67,7 @@ export function CounsellorsSection({
           inactiveTabClassName="text-ink-muted hover:text-ink"
           indicatorClassName="rounded-lg bg-navy"
         />
-      </Reveal>
+      </SlideLeft>
 
       {isLoading ? (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
@@ -88,11 +89,11 @@ export function CounsellorsSection({
           ))}
         </div>
       ) : counsellors.length === 0 ? (
-        <Reveal as="div" delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
+        <FadeUp delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
           {!configured
             ? 'Connect your Supabase project to load active counsellors.'
             : 'No active counsellors are listed right now.'}
-        </Reveal>
+        </FadeUp>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
           {filteredCounsellors.map((counsellor, idx) => {
@@ -101,9 +102,8 @@ export function CounsellorsSection({
               : null;
 
             return (
-              <Reveal
+              <FadeUp
                 key={counsellor.id}
-                as="article"
                 delayIndex={idx}
                 className="ap-card-hover flex flex-col justify-between rounded-2xl border border-line bg-surface p-4 shadow-xs"
               >
@@ -176,7 +176,7 @@ export function CounsellorsSection({
                     Book 1:1
                   </Link>
                 </div>
-              </Reveal>
+              </FadeUp>
             );
           })}
         </div>
@@ -184,4 +184,3 @@ export function CounsellorsSection({
     </section>
   );
 }
-

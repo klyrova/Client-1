@@ -58,10 +58,12 @@ export function HomePage() {
   }, [hash]);
 
   return (
-    <>
+    <div className="flex flex-col">
       <IntroCurtain />
 
-      <HeroSection />
+      <div className="min-h-[100dvh] flex flex-col justify-center scroll-mt-20">
+        <HeroSection />
+      </div>
 
       {data.errors.length > 0 && (
         <div className="mx-auto mb-2 w-full max-w-6xl px-4 sm:px-6">
@@ -74,35 +76,45 @@ export function HomePage() {
         </div>
       )}
 
-      <TopCollegesSection
-        streams={data.streams}
-        rankRows={data.rankRows}
-        collegesById={data.collegesById}
-        collegesBySlug={data.collegesBySlug}
-        coursesByCollegeId={data.coursesByCollegeId}
-        isLoading={isLoading}
-        configured={data.configured}
-      />
+      <div className="min-h-[100dvh] flex flex-col justify-center scroll-mt-20">
+        <TopCollegesSection
+          streams={data.streams}
+          rankRows={data.rankRows}
+          collegesById={data.collegesById}
+          collegesBySlug={data.collegesBySlug}
+          coursesByCollegeId={data.coursesByCollegeId}
+          isLoading={isLoading}
+          configured={data.configured}
+        />
+      </div>
 
-      <FeaturedCitiesSection
-        cities={data.cities}
-        isLoading={isLoading}
-        configured={data.configured}
-      />
+      <div className="min-h-[100dvh] flex flex-col justify-center scroll-mt-20">
+        <FeaturedCitiesSection
+          cities={data.cities}
+          isLoading={isLoading}
+          configured={data.configured}
+        />
+      </div>
 
-      <HowItWorksSection />
+      <div className="min-h-[100dvh] flex flex-col justify-center scroll-mt-20">
+        <HowItWorksSection />
+      </div>
 
-      <CounsellorsSection
-        counsellors={data.counsellors}
-        isLoading={isLoading}
-        configured={data.configured}
-      />
+      <div className="min-h-[100dvh] flex flex-col justify-center scroll-mt-20">
+        <CounsellorsSection
+          counsellors={data.counsellors}
+          isLoading={isLoading}
+          configured={data.configured}
+        />
+      </div>
 
-      <CollegeLogoMarquee
-        colleges={data.stripColleges}
-        isLoading={isLoading}
-        configured={data.configured}
-      />
-    </>
+      <div className="min-h-[100dvh] flex flex-col justify-center scroll-mt-20">
+        <CollegeLogoMarquee
+          colleges={data.stripColleges}
+          isLoading={isLoading}
+          configured={data.configured}
+        />
+      </div>
+    </div>
   );
 }

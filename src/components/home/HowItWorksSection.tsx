@@ -1,5 +1,5 @@
 import { Bookmark, CheckCircle2, Headphones, Search } from 'lucide-react';
-import { Reveal } from '../motion/MotionPrimitives';
+import { SlideLeft, FadeUp } from '../motion/MotionPrimitives';
 
 const steps = [
   {
@@ -38,20 +38,19 @@ export function HowItWorksSection() {
       id="how-it-works"
       className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
     >
-      <Reveal as="div" delayIndex={0}>
+      <SlideLeft delayIndex={0}>
         <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
           How it works
         </h2>
         <p className="mt-1.5 text-sm text-ink-muted">
           Four calm, structured steps from discovering options to confirming your seat.
         </p>
-      </Reveal>
+      </SlideLeft>
 
       <div className="mt-5 grid grid-cols-1 gap-3.5 md:mt-6 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
         {steps.map(({ number, title, description, Icon }, idx) => (
-          <Reveal
+          <FadeUp
             key={number}
-            as="div"
             delayIndex={idx}
             className="ap-card-hover flex items-start gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-xs md:block md:p-6"
           >
@@ -69,7 +68,7 @@ export function HowItWorksSection() {
                 {description}
               </p>
             </div>
-          </Reveal>
+          </FadeUp>
         ))}
       </div>
     </section>

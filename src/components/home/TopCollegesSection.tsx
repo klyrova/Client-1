@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, TrendingUp, IndianRupee } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { GenericRow } from '../../lib/database.types';
 import {
   buildTopTenForStream,
   type StreamItem,
 } from '../../lib/homeData';
-import { Reveal, SlidingTabs } from '../motion/MotionPrimitives';
+import { SlideLeft, FadeUp } from '../motion/MotionPrimitives';
+import { SlidingTabs } from '../motion/MotionPrimitives';
 
 interface TopCollegesSectionProps {
   streams: StreamItem[];
@@ -54,7 +55,7 @@ export function TopCollegesSection({
       id="top-colleges"
       className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
     >
-      <Reveal as="div" delayIndex={0} className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <SlideLeft delayIndex={0} className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 md:justify-start md:gap-3">
             <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
@@ -86,7 +87,7 @@ export function TopCollegesSection({
             indicatorClassName="rounded-lg bg-navy"
           />
         ) : null}
-      </Reveal>
+      </SlideLeft>
 
       {/* Top 3 Featured Cards */}
       {isLoading ? (
@@ -104,7 +105,7 @@ export function TopCollegesSection({
             const examTag = activeStream?.name?.toLowerCase().includes('med') ? 'NEET UG' : 'JEE Adv';
 
             return (
-              <Reveal key={item.collegeId} as="div" delayIndex={idx} className="flex">
+              <FadeUp key={item.collegeId} delayIndex={idx} className="flex">
                 <div className="ap-card-hover group flex w-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 shadow-xs transition-all hover:border-navy/30">
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -147,14 +148,14 @@ export function TopCollegesSection({
                     </Link>
                   </div>
                 </div>
-              </Reveal>
+              </FadeUp>
             );
           })}
         </div>
       ) : null}
 
       {/* Ranks 4-10 Table */}
-      <Reveal as="div" delayIndex={2} className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
+      <FadeUp delayIndex={2} className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
@@ -241,8 +242,7 @@ export function TopCollegesSection({
             </tbody>
           </table>
         </div>
-      </Reveal>
+      </FadeUp>
     </section>
   );
 }
-

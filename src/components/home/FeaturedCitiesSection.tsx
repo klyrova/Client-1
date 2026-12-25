@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, Building2, Sparkles } from 'lucide-react';
 import type { FeaturedCityItem } from '../../lib/homeData';
 import { FallbackImage } from '../FallbackImage';
-import { Reveal } from '../motion/MotionPrimitives';
+import { SlideLeft, SlideRight, FadeUp } from '../motion/MotionPrimitives';
 
 interface FeaturedCitiesSectionProps {
   cities: FeaturedCityItem[];
@@ -29,7 +29,7 @@ export function FeaturedCitiesSection({
       id="choose-city"
       className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
     >
-      <Reveal as="div" delayIndex={0}>
+      <SlideLeft delayIndex={0}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
             Choose your city
@@ -42,7 +42,7 @@ export function FeaturedCitiesSection({
         <p className="mt-1.5 text-sm text-ink-muted">
           Explore India's major education hubs by campus ecosystem, living costs, and verified college count.
         </p>
-      </Reveal>
+      </SlideLeft>
 
       {isLoading ? (
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -54,15 +54,15 @@ export function FeaturedCitiesSection({
           </div>
         </div>
       ) : cities.length === 0 ? (
-        <Reveal as="div" delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
+        <FadeUp delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
           {!configured
             ? 'Connect your Supabase project to load featured cities.'
             : 'No featured cities are available yet.'}
-        </Reveal>
+        </FadeUp>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Featured City Banner (Left) */}
-          <Reveal as="div" delayIndex={1} className="lg:col-span-7 flex">
+          <SlideLeft delayIndex={1} className="lg:col-span-7 flex">
             <div className="ap-card-hover group flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
                 <FallbackImage
@@ -126,45 +126,45 @@ export function FeaturedCitiesSection({
                 </div>
               </div>
             </div>
-          </Reveal>
+          </SlideLeft>
 
           {/* City List (Right) */}
-          <Reveal as="div" delayIndex={2} className="lg:col-span-5 flex flex-col gap-3.5">
-            {listCities.map((city) => (
-              <Link
-                key={city.id}
-                to={`/colleges?city=${encodeURIComponent(city.slug)}`}
-                className="ap-card-hover group flex items-center justify-between rounded-2xl border border-line bg-surface p-4 shadow-xs transition-all hover:border-navy/30"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-canvas">
-                    <FallbackImage
-                      src={city.imageUrl}
-                      alt={city.name}
-                      className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                      fallback={
-                        <div className="flex h-full w-full items-center justify-center bg-canvas text-ink-muted">
-                          <Building2 className="h-5 w-5" aria-hidden="true" />
-                        </div>
-                      }
-                    />
+          <SlideRight delayIndex={2} className="lg:col-span-5 flex flex-col gap-3.5">
+            {listCities.map((city, idx) => (
+              <FadeUp key={city.id} delayIndex={idx} className="flex">
+                <Link
+                  to={`/colleges?city=${encodeURIComponent(city.slug)}`}
+                  className="ap-card-hover group flex w-full items-center justify-between rounded-2xl border border-line bg-surface p-4 shadow-xs transition-all hover:border-navy/30"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-canvas">
+                      <FallbackImage
+                        src={city.imageUrl}
+                        alt={city.name}
+                        className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                        fallback={
+                          <div className="flex h-full w-full items-center justify-center bg-canvas text-ink-muted">
+                            <Building2 className="h-5 w-5" aria-hidden="true" />
+                          </div>
+                        }
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-bold text-ink group-hover:text-navy">
+                        {city.name}
+                      </h3>
+                      <p className="text-xs text-ink-muted tabular-nums">
+                        {city.collegeCount ? `${city.collegeCount} colleges` : 'Explore hub'}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-display text-base font-bold text-ink group-hover:text-navy">
-                      {city.name}
-                    </h3>
-                    <p className="text-xs text-ink-muted tabular-nums">
-                      {city.collegeCount ? `${city.collegeCount} colleges` : 'Explore hub'}
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true" />
-              </Link>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true" />
+                </Link>
+              </FadeUp>
             ))}
-          </Reveal>
+          </SlideRight>
         </div>
       )}
     </section>
   );
 }
-

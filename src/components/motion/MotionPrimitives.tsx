@@ -118,6 +118,267 @@ export function Reveal({
   );
 }
 
+export function SlideLeft({
+  children,
+  className = '',
+  as: Tag = 'div',
+  delayIndex = 0,
+  immediate = false,
+}: RevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState<boolean>(() => prefersReducedMotion());
+
+  const clampedIndex = Math.max(0, Math.min(delayIndex, 5));
+  const delayMs = clampedIndex * 80;
+
+  useEffect(() => {
+    if (visible) return;
+    if (prefersReducedMotion()) {
+      setVisible(true);
+      return;
+    }
+
+    let rafId: number | null = null;
+    if (immediate) {
+      rafId = window.requestAnimationFrame(() => setVisible(true));
+      const fallback = window.setTimeout(() => setVisible(true), 300);
+      return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        window.clearTimeout(fallback);
+      };
+    }
+
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 1.02) {
+      rafId = window.requestAnimationFrame(() => setVisible(true));
+      return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    let triggered = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            triggered = true;
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' },
+    );
+
+    observer.observe(node);
+
+    const safetyTimer = window.setTimeout(() => {
+      if (!triggered) setVisible(true);
+    }, 1800);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(safetyTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [immediate, visible]);
+
+  const style: CSSProperties = {
+    ['--ap-reveal-delay' as string]: `${delayMs}ms`,
+  };
+
+  return (
+    <Tag
+      ref={ref}
+      style={style}
+      className={`ap-slide-left ${visible ? 'is-visible' : ''} ${className}`.trim()}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+export function SlideRight({
+  children,
+  className = '',
+  as: Tag = 'div',
+  delayIndex = 0,
+  immediate = false,
+}: RevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState<boolean>(() => prefersReducedMotion());
+
+  const clampedIndex = Math.max(0, Math.min(delayIndex, 5));
+  const delayMs = clampedIndex * 80;
+
+  useEffect(() => {
+    if (visible) return;
+    if (prefersReducedMotion()) {
+      setVisible(true);
+      return;
+    }
+
+    let rafId: number | null = null;
+    if (immediate) {
+      rafId = window.requestAnimationFrame(() => setVisible(true));
+      const fallback = window.setTimeout(() => setVisible(true), 300);
+      return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        window.clearTimeout(fallback);
+      };
+    }
+
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 1.02) {
+      rafId = window.requestAnimationFrame(() => setVisible(true));
+      return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    let triggered = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            triggered = true;
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' },
+    );
+
+    observer.observe(node);
+
+    const safetyTimer = window.setTimeout(() => {
+      if (!triggered) setVisible(true);
+    }, 1800);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(safetyTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [immediate, visible]);
+
+  const style: CSSProperties = {
+    ['--ap-reveal-delay' as string]: `${delayMs}ms`,
+  };
+
+  return (
+    <Tag
+      ref={ref}
+      style={style}
+      className={`ap-slide-right ${visible ? 'is-visible' : ''} ${className}`.trim()}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+export function FadeUp({
+  children,
+  className = '',
+  as: Tag = 'div',
+  delayIndex = 0,
+  immediate = false,
+}: RevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState<boolean>(() => prefersReducedMotion());
+
+  const clampedIndex = Math.max(0, Math.min(delayIndex, 5));
+  const delayMs = clampedIndex * 80;
+
+  useEffect(() => {
+    if (visible) return;
+    if (prefersReducedMotion()) {
+      setVisible(true);
+      return;
+    }
+
+    let rafId: number | null = null;
+    if (immediate) {
+      rafId = window.requestAnimationFrame(() => setVisible(true));
+      const fallback = window.setTimeout(() => setVisible(true), 300);
+      return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        window.clearTimeout(fallback);
+      };
+    }
+
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 1.02) {
+      rafId = window.requestAnimationFrame(() => setVisible(true));
+      return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    let triggered = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            triggered = true;
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' },
+    );
+
+    observer.observe(node);
+
+    const safetyTimer = window.setTimeout(() => {
+      if (!triggered) setVisible(true);
+    }, 1800);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(safetyTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [immediate, visible]);
+
+  const style: CSSProperties = {
+    ['--ap-reveal-delay' as string]: `${delayMs}ms`,
+  };
+
+  return (
+    <Tag
+      ref={ref}
+      style={style}
+      className={`ap-fade-up ${visible ? 'is-visible' : ''} ${className}`.trim()}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 /* -------------------------------------------------------------------------- */
 /* PageTransition: Soft fade-in on route changes (zero layout shift)           */
 /* -------------------------------------------------------------------------- */
