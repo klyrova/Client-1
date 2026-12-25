@@ -25,11 +25,20 @@ import {
   setSavedSoundMuted,
   type AdminNotificationItem,
 } from '../../lib/adminNotifications';
+import {
+  disableAdminPushNotifications,
+  enableAdminPushNotifications,
+  hasAdminPushSubscription,
+  hasVapidPublicKey,
+  isAdminPushSupported,
+} from '../../lib/adminPushNotifications';
 import type { GenericRow } from '../../lib/database.types';
 import { supabase } from '../../lib/supabase';
+import { useToast } from '../../context/ToastContext';
 
 export function AdminNotificationsCenter() {
   const { user, isAdmin } = useAuth();
+  const toastApi = useToast();
   const navigate = useNavigate();
 
   const [items, setItems] = useState<AdminNotificationItem[]>([]);
@@ -41,6 +50,11 @@ export function AdminNotificationsCenter() {
 
   const [muted, setMuted] = useState<boolean>(() => getSavedSoundMuted());
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => isAudioUnlocked());
+  const [pushStatus, setPushStatus] = useState<
+    'checking' | 'enabled' | 'disabled' | 'unsupported'
+  >('checking');
+  const [pushBusy, setPushBusy] = useState(false);
+  const [pushStatusMessage, setPushStatusMessage] = useState('');
 
   const containerRef = useRef<HTMLDivElement>(null);
   const seenIdsRef = useRef<Set<string>>(new Set());
@@ -125,7 +139,11 @@ export function AdminNotificationsCenter() {
           });
 
           showToast(next);
-          if (soundEnabledRef.current && !mutedRef.current) {
+          if (
+            document.visibilityState === 'visible' &&
+            soundEnabledRef.current &&
+            !mutedRef.current
+          ) {
             playNotificationChime();
           }
         },
@@ -168,6 +186,54 @@ export function AdminNotificationsCenter() {
     };
   }, [isAdmin, user, loadNotifications, showToast]);
 
+  useEffect(() => {
+    let active = true;
+
+    if (!isAdmin || !user) {
+      setPushStatus('disabled');
+      setPushStatusMessage('');
+      return () => {
+        active = false;
+      };
+    }
+
+    if (!isAdminPushSupported()) {
+      setPushStatus('unsupported');
+      setPushStatusMessage('Push notifications require HTTPS and a supported browser.');
+      return () => {
+        active = false;
+      };
+    }
+
+    if (!hasVapidPublicKey()) {
+      setPushStatus('disabled');
+      setPushStatusMessage('Set VITE_VAPID_PUBLIC_KEY and rebuild the app to enable push.');
+      return () => {
+        active = false;
+      };
+    }
+
+    setPushStatus('checking');
+    setPushStatusMessage('');
+    void hasAdminPushSubscription(user.id)
+      .then((enabled) => {
+        if (active) setPushStatus(enabled ? 'enabled' : 'disabled');
+      })
+      .catch((pushError: unknown) => {
+        if (!active) return;
+        setPushStatus('disabled');
+        setPushStatusMessage(
+          pushError instanceof Error
+            ? pushError.message
+            : 'Could not check the browser push subscription.',
+        );
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isAdmin, user?.id]);
+
   // Close dropdown on outside click or Escape
   useEffect(() => {
     if (!open) return;
@@ -203,6 +269,33 @@ export function AdminNotificationsCenter() {
     if (!nextMuted && !soundEnabled) {
       const ok = await enableNotificationSound();
       if (ok) setSoundEnabled(true);
+    }
+  };
+
+  const handleTogglePush = async () => {
+    if (!user || pushBusy) return;
+    setPushBusy(true);
+    setPushStatusMessage('');
+
+    try {
+      if (pushStatus === 'enabled') {
+        await disableAdminPushNotifications(user.id);
+        setPushStatus('disabled');
+        toastApi.info('Browser notifications disabled on this device.');
+      } else {
+        await enableAdminPushNotifications(user.id);
+        setPushStatus('enabled');
+        toastApi.success('Browser notifications enabled on this device.');
+      }
+    } catch (pushError) {
+      const message =
+        pushError instanceof Error
+          ? pushError.message
+          : 'Could not update browser notification settings.';
+      setPushStatusMessage(message);
+      toastApi.error(message);
+    } finally {
+      setPushBusy(false);
     }
   };
 
@@ -319,6 +412,51 @@ export function AdminNotificationsCenter() {
                   Mark all read
                 </button>
               )}
+            </div>
+
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line-subtle bg-canvas/45 px-4 py-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-ink">Browser notifications</p>
+                <p role="status" aria-live="polite" className="mt-0.5 text-[11px] leading-4 text-ink-muted">
+                  {pushStatus === 'checking'
+                    ? 'Checking this device...'
+                    : pushStatus === 'enabled'
+                      ? 'Enabled on this device'
+                      : pushStatus === 'unsupported'
+                        ? 'Not supported by this browser'
+                        : 'Receive alerts when the admin page is closed'}
+                </p>
+                {pushStatusMessage && (
+                  <p className="mt-1 break-words text-[11px] leading-4 text-rose-700">
+                    {pushStatusMessage}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label={
+                  pushStatus === 'enabled'
+                    ? 'Disable browser push notifications'
+                    : 'Enable browser push notifications'
+                }
+                aria-pressed={pushStatus === 'enabled'}
+                disabled={
+                  pushBusy ||
+                  pushStatus === 'checking' ||
+                  pushStatus === 'unsupported' ||
+                  (!hasVapidPublicKey() && pushStatus !== 'enabled')
+                }
+                onClick={() => void handleTogglePush()}
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {pushBusy
+                  ? 'Saving...'
+                  : pushStatus === 'enabled'
+                    ? 'Disable'
+                    : pushStatus === 'unsupported'
+                      ? 'Unavailable'
+                      : 'Enable'}
+              </button>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto">

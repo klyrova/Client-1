@@ -216,7 +216,10 @@ export function PublicLayout() {
       </div>
 
       <main className="min-w-0 flex-1">
-        <PageTransition transitionKey={pathname}>
+        <PageTransition
+          transitionKey={pathname}
+          className={pathname.startsWith('/colleges/') ? 'ap-college-detail-enter' : ''}
+        >
           <Outlet />
         </PageTransition>
       </main>

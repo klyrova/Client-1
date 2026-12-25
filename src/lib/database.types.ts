@@ -66,6 +66,7 @@ export interface Database {
       counselling_requests: GenericTable;
       announcements: GenericTable;
       admin_notifications: GenericTable;
+      admin_push_subscriptions: GenericTable;
     };
     Views: {
       public_colleges: GenericView;
