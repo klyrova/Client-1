@@ -1,11 +1,27 @@
 import { Link } from 'react-router-dom';
 import { Reveal } from '../motion/MotionPrimitives';
 import { ArrowRight } from 'lucide-react';
+import Threads from './Threads';
 
 export function HeroSection() {
   return (
-    <div className="relative bg-[#0d1b2a] text-white py-12 md:py-20 lg:py-24">
-      <section className="mx-auto w-full max-w-4xl px-5 text-center md:px-6">
+    <div className="relative isolate overflow-hidden bg-[#090912] text-white py-12 md:py-20 lg:py-24">
+      <div className="absolute inset-0 z-0 opacity-90" aria-hidden="true">
+        <Threads
+          color="#d9d8ff"
+          accentColor="#ec4899"
+          lineCount={90}
+          thickness={0.6}
+          softness={1.3}
+          amplitude={1.7}
+          speed={0.6}
+          angle={25}
+          enableMouseInteraction
+          opacity={0.72}
+        />
+      </div>
+      <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,transparent_0%,rgba(9,9,18,0.22)_58%,rgba(9,9,18,0.82)_100%)]" aria-hidden="true" />
+      <section className="relative z-10 mx-auto w-full max-w-4xl px-5 text-center md:px-6">
         <Reveal as="div" immediate delayIndex={0}>
           <h1 className="font-display text-[2.25rem] leading-[1.15] font-bold tracking-tight text-white md:text-[clamp(2.75rem,5vw,4.25rem)]">
             Clear guidance for choosing the right <span className="text-gold">college</span> and course.

@@ -22,60 +22,76 @@ const studentNavItems = [
 
 export function PublicLayout() {
   const { user, isAdmin, signOut } = useAuth();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [supabaseModalOpen, setSupabaseModalOpen] = useState(false);
 
   const navItems = user ? [...baseNavItems, ...studentNavItems] : baseNavItems;
   const currentYear = new Date().getFullYear();
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    isActive
-      ? 'whitespace-nowrap shrink-0 text-sm font-medium text-gold transition-colors'
-      : 'whitespace-nowrap shrink-0 text-sm font-medium text-white/80 transition-colors hover:text-white';
+  const desktopNavItems = [
+    { label: 'Home', to: '/', active: pathname === '/' && !hash },
+    { label: 'Colleges', to: '/colleges', active: pathname.startsWith('/colleges') },
+    { label: 'Cities', to: '/#choose-city', active: pathname === '/' && hash === '#choose-city' },
+    { label: 'Courses', to: '/courses', active: pathname === '/courses' },
+    { label: 'Advisors', to: '/#counsellors', active: pathname === '/' && hash === '#counsellors' },
+    ...(user
+      ? [
+          { label: 'Saved', to: '/saved', active: pathname === '/saved' },
+          { label: 'Compare', to: '/compare', active: pathname === '/compare' },
+          { label: 'Counselling', to: '/counselling', active: pathname === '/counselling' },
+        ]
+      : []),
+  ];
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive
-      ? 'flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-gold transition-colors'
-      : 'flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/5 hover:text-white';
+      ? 'flex min-h-[44px] items-center rounded-lg bg-[#111827] px-3 text-sm font-semibold text-white transition-colors'
+      : 'flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#34363b] transition-colors hover:bg-[#efefec]';
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       {/* Sticky dark navy navbar + announcement marquee */}
       <div className="sticky top-0 z-40">
-      <header className="relative bg-navy text-white">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 md:gap-4 md:px-4 lg:gap-8 lg:px-6">
+      <header className="relative border-b border-[#e8e6df] bg-[#fdfcf8]/95 text-[#1b1d20] backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
           <Link
             to="/"
             className="flex min-h-[44px] min-w-0 items-center gap-2 md:min-h-0 md:shrink lg:shrink-0 lg:gap-2.5"
           >
-            <BrandMark className="h-8 w-8 shrink-0" />
-            <span className="truncate font-display text-sm font-bold tracking-tight text-white md:text-[13px] lg:text-[15px]">
-              Arthaprakriya Advisors LLP
+            <BrandMark className="h-9 w-9 shrink-0" />
+            <span className="font-display text-xs leading-[1.05] font-bold tracking-tight text-[#242629] sm:text-sm md:text-[13px] lg:text-[15px]">
+              <span className="block">Arthaprakriya</span>
+              <span className="mt-1 block text-[8px] font-medium tracking-normal text-[#575a60] sm:text-[9px] lg:text-[10px]">
+                Advisors LLP
+              </span>
             </span>
           </Link>
 
           <nav
             aria-label="Main navigation"
-            className="hidden items-center md:flex md:gap-3.5 lg:gap-6"
+            className="hidden items-center rounded-full border border-[#cbcdd2] bg-white p-1 shadow-[0_2px_12px_rgba(20,24,32,0.05)] md:flex"
           >
-            {navItems.map((item) => (
-              <NavLink
+            {desktopNavItems.map((item) => (
+              <Link
                 key={item.to}
                 to={item.to}
-                end={item.end}
-                className={linkClass}
+                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
+                  item.active
+                    ? 'bg-[#111827] text-white shadow-sm'
+                    : 'text-[#5f6269] hover:bg-[#f1f2f4] hover:text-[#111827]'
+                }`}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
           </nav>
 
-          <div className="hidden shrink-0 items-center md:flex md:gap-2 lg:gap-3">
+          <div className="hidden shrink-0 items-center md:flex md:gap-2.5">
             {isAdmin && (
               <Link
                 to="/admin/overview"
-                className="whitespace-nowrap text-sm font-medium text-white/80 transition-colors hover:text-white"
+                className="whitespace-nowrap text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827]"
               >
                 Admin
               </Link>
@@ -84,7 +100,7 @@ export function PublicLayout() {
               <button
                 type="button"
                 onClick={() => void signOut()}
-                className="ap-btn whitespace-nowrap rounded-lg border border-white/25 px-3 py-1.5 text-sm font-medium text-white hover:bg-white/10 lg:px-4 lg:py-2"
+                className="ap-btn whitespace-nowrap rounded-full border border-[#d5d7dc] px-4 py-2 text-sm font-medium text-[#34363b] transition-all hover:border-[#b9bcc4] hover:bg-white"
               >
                 Logout
               </button>
@@ -92,36 +108,47 @@ export function PublicLayout() {
               <>
                 <Link
                   to="/login"
-                  className="ap-btn whitespace-nowrap text-sm font-medium text-white/90 hover:text-white"
+                  className="ap-btn whitespace-nowrap px-2 text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827]"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="ap-btn whitespace-nowrap rounded-lg bg-gold px-3 py-1.5 text-sm font-semibold text-navy hover:bg-gold-hover lg:px-4 lg:py-2"
+                  className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-5 py-2.5 text-sm font-bold text-[#17191d] shadow-[0_5px_16px_rgba(243,167,18,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb51e]"
                 >
-                  Sign up
+                  Sign up →
                 </Link>
               </>
             )}
           </div>
 
+          <div className="flex items-center gap-2 md:hidden">
+            {!user && (
+              <Link
+                to="/signup"
+                className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-4 py-2 text-sm font-bold text-[#17191d]"
+                onClick={() => setMenuOpen(false)}
+              >
+                Sign up →
+              </Link>
+            )}
           <button
             type="button"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="ap-btn inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-white hover:bg-white/10 md:hidden"
+            className="ap-btn inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#dedfe3] bg-white text-[#34363b] transition-all hover:bg-[#f2f3f5] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+          </div>
         </div>
 
         <Presence show={menuOpen}>
           {(state) => (
             <nav
               aria-label="Mobile navigation"
-              className={`max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-navy-deep px-4 py-3 md:hidden ${
+              className={`max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-[#ecebe6] bg-[#fdfcf8] px-4 py-3 text-[#34363b] md:hidden ${
                 state === 'entering' ? 'ap-menu-enter' : 'ap-menu-exit'
               }`}
             >
@@ -131,7 +158,7 @@ export function PublicLayout() {
                     key={item.to}
                     to={item.to}
                     end={item.end}
-                    className={mobileLinkClass}
+                    className={(props) => `${mobileLinkClass(props)} text-[#34363b]`}
                     onClick={() => setMenuOpen(false)}
                   >
                     {item.label}
