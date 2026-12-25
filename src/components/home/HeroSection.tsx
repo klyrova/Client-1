@@ -10,7 +10,7 @@ export function HeroSection() {
         <Threads
           color="#d9d8ff"
           accentColor="#ec4899"
-          lineCount={90}
+          lineCount={55}
           thickness={0.6}
           softness={1.3}
           amplitude={1.7}

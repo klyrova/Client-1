@@ -41,11 +41,17 @@ export default function Threads({
 
     let frame = 0;
     let running = true;
+    let visible = true;
+    let lastFrame = 0;
+    let width = 1;
+    let height = 1;
     let time = 0;
     const mouse = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(rect.width * dpr));
       canvas.height = Math.max(1, Math.round(rect.height * dpr));
@@ -61,11 +67,11 @@ export default function Threads({
       mouse.targetY = (event.clientY - rect.top) / Math.max(1, rect.height);
     };
 
-    const draw = () => {
-      if (!running) return;
-      const rect = container.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
+    const draw = (now = 0) => {
+      frame = requestAnimationFrame(draw);
+      if (!running || !visible || document.hidden) return;
+      if (now - lastFrame < 1000 / 30) return;
+      lastFrame = now;
       context.clearRect(0, 0, width, height);
 
       mouse.x += (mouse.targetX - mouse.x) * 0.045;
@@ -88,7 +94,7 @@ export default function Threads({
         const mouseInfluence = (mouse.x - 0.5) * 18 + (mouse.y - 0.5) * 12;
         const split = Math.pow(progress, 1.45) * width * 0.12;
         context.beginPath();
-        for (let x = -width * 0.12; x <= width * 1.12; x += 8) {
+        for (let x = -width * 0.12; x <= width * 1.12; x += 12) {
           const u = (x + width * 0.12) / (width * 1.24);
           const peel = Math.max(0, u - 0.08) * Math.sign(progress - 0.5);
           const wave =
@@ -108,18 +114,18 @@ export default function Threads({
         context.strokeStyle = accentColor && i % 7 === 0 ? accentColor : color;
         context.globalAlpha = opacity * alpha;
         context.lineWidth = (i % 5 === 0 ? 1.05 : 0.65) * Math.max(0.25, thickness);
-        context.shadowBlur = softness * 1.5;
-        context.shadowColor = accentColor && i % 7 === 0 ? accentColor : color;
         context.stroke();
       }
-      context.shadowBlur = 0;
       context.restore();
-      frame = requestAnimationFrame(draw);
     };
 
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(container);
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    visibilityObserver.observe(container);
     container.addEventListener('pointermove', onPointerMove);
     frame = requestAnimationFrame(draw);
 
@@ -127,6 +133,7 @@ export default function Threads({
       running = false;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      visibilityObserver.disconnect();
       container.removeEventListener('pointermove', onPointerMove);
     };
   }, [accentColor, angle, amplitude, color, enableMouseInteraction, lineCount, opacity, softness, speed, thickness]);
