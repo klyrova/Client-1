@@ -1,10 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, User } from 'lucide-react';
 import type { CounsellorItem } from '../../lib/homeData';
 import { sanitizeTelHref } from '../../lib/media';
 import { FallbackImage } from '../FallbackImage';
-import { FadeUp, SlideLeft, SlidingTabs } from '../motion/MotionPrimitives';
+import { FadeUp, SlideLeft } from '../motion/MotionPrimitives';
 
 interface CounsellorsSectionProps {
   counsellors: CounsellorItem[];
@@ -12,27 +11,13 @@ interface CounsellorsSectionProps {
   configured: boolean;
 }
 
-const STREAM_TABS = [
-  { id: 'all', label: 'All' },
-  { id: 'engineering', label: 'Engineering' },
-  { id: 'medical', label: 'Medical' },
-  { id: 'management', label: 'Management' },
-  { id: 'pharmacy', label: 'Pharmacy' },
-];
-
 export function CounsellorsSection({ counsellors, isLoading, configured }: CounsellorsSectionProps) {
-  const [activeTab, setActiveTab] = useState('all');
-  const filteredCounsellors = counsellors.filter((c) => {
-    if (activeTab === 'all') return true;
-    return `${c.name} ${c.designation}`.toLowerCase().includes(activeTab);
-  });
-
   return (
     <section
       id="counsellors"
       className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
     >
-      <SlideLeft delayIndex={0} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <SlideLeft delayIndex={0}>
         <div>
           <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
             Personal support
@@ -41,17 +26,6 @@ export function CounsellorsSection({ counsellors, isLoading, configured }: Couns
             Speak directly with our senior advisors who guide students and parents across India.
           </p>
         </div>
-        <SlidingTabs
-          ariaLabel="Filter advisors by stream"
-          items={STREAM_TABS}
-          activeId={activeTab}
-          onChange={setActiveTab}
-          containerClassName="flex max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1 shadow-xs"
-          tabClassName="flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold"
-          activeTabClassName="text-white"
-          inactiveTabClassName="text-ink-muted hover:text-ink"
-          indicatorClassName="rounded-lg bg-navy"
-        />
       </SlideLeft>
 
       {isLoading ? (
@@ -60,15 +34,15 @@ export function CounsellorsSection({ counsellors, isLoading, configured }: Couns
             <div key={idx} className="ap-skeleton h-32 rounded-2xl" />
           ))}
         </div>
-      ) : filteredCounsellors.length === 0 ? (
+      ) : counsellors.length === 0 ? (
         <FadeUp delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
           {!configured
             ? 'Connect your Supabase project to load active counsellors.'
-            : 'No active counsellors are listed for this filter.'}
+            : 'No active counsellors are listed right now.'}
         </FadeUp>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {filteredCounsellors.map((counsellor, idx) => {
+          {counsellors.map((counsellor, idx) => {
             const telHref = counsellor.workPhone ? sanitizeTelHref(counsellor.workPhone) : null;
             return (
               <FadeUp
