@@ -4,6 +4,7 @@ import { Database, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { AnnouncementMarquee } from '../AnnouncementMarquee';
 import { BrandMark } from '../BrandMark';
+import ProfileDropdown from '../kokonutui/profile-dropdown';
 import { SupabaseConnectModal } from '../SupabaseConnectModal';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { PageTransition, Presence } from '../motion/MotionPrimitives';
@@ -21,7 +22,7 @@ const studentNavItems = [
 ];
 
 export function PublicLayout() {
-  const { user, isAdmin, signOut } = useAuth();
+  const { user, fullName, isAdmin, signOut } = useAuth();
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [supabaseModalOpen, setSupabaseModalOpen] = useState(false);
@@ -87,60 +88,74 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="hidden shrink-0 items-center md:flex md:gap-2.5">
+          <div className="ml-auto flex shrink-0 items-center gap-2.5">
             {isAdmin && (
               <Link
                 to="/admin/overview"
-                className="whitespace-nowrap text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827]"
+                className="hidden whitespace-nowrap text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827] md:inline-flex"
               >
                 Admin
               </Link>
             )}
             {user ? (
-              <button
-                type="button"
-                onClick={() => void signOut()}
-                className="ap-btn whitespace-nowrap rounded-full border border-[#d5d7dc] px-4 py-2 text-sm font-medium text-[#34363b] transition-all hover:border-[#b9bcc4] hover:bg-white"
-              >
-                Logout
-              </button>
+              <>
+                <button
+                  type="button"
+                  aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  className="ap-btn inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#dedfe3] bg-white text-[#34363b] transition-all hover:bg-[#f2f3f5] md:hidden"
+                >
+                  {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+                <ProfileDropdown
+                  accounts={[
+                    {
+                      id: user.id,
+                      name: fullName.trim() || user.email?.split('@')[0] || 'Account',
+                      email: user.email ?? '',
+                    },
+                  ]}
+                  items={[]}
+                  onSignOut={() => {
+                    void signOut();
+                  }}
+                />
+              </>
             ) : (
               <>
-                <Link
-                  to="/login"
-                  className="ap-btn whitespace-nowrap px-2 text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827]"
-                >
-                  Login
-                </Link>
+                <div className="hidden items-center gap-2.5 md:flex">
+                  <Link
+                    to="/login"
+                    className="ap-btn whitespace-nowrap px-2 text-sm font-medium text-[#34363b] transition-colors hover:text-[#111827]"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    to="/signup"
+                    className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-5 py-2.5 text-sm font-bold text-[#17191d] shadow-[0_5px_16px_rgba(243,167,18,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb51e]"
+                  >
+                    Sign up →
+                  </Link>
+                </div>
                 <Link
                   to="/signup"
-                  className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-5 py-2.5 text-sm font-bold text-[#17191d] shadow-[0_5px_16px_rgba(243,167,18,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb51e]"
+                  className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-4 py-2 text-sm font-bold text-[#17191d] md:hidden"
+                  onClick={() => setMenuOpen(false)}
                 >
                   Sign up →
                 </Link>
+                <button
+                  type="button"
+                  aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  className="ap-btn inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#dedfe3] bg-white text-[#34363b] transition-all hover:bg-[#f2f3f5] md:hidden"
+                >
+                  {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
               </>
             )}
-          </div>
-
-          <div className="flex items-center gap-2 md:hidden">
-            {!user && (
-              <Link
-                to="/signup"
-                className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-4 py-2 text-sm font-bold text-[#17191d]"
-                onClick={() => setMenuOpen(false)}
-              >
-                Sign up →
-              </Link>
-            )}
-          <button
-            type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="ap-btn inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#dedfe3] bg-white text-[#34363b] transition-all hover:bg-[#f2f3f5] md:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
           </div>
         </div>
 
@@ -175,18 +190,7 @@ export function PublicLayout() {
                     </Link>
                   )}
 
-                  {user ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        void signOut();
-                      }}
-                      className="ap-btn inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#d5d7dc] px-4 py-2 text-sm font-medium text-[#34363b] transition-colors hover:bg-white"
-                    >
-                      Logout
-                    </button>
-                  ) : (
+                  {!user && (
                     <div className="grid grid-cols-2 gap-2.5">
                       <Link
                         to="/login"

@@ -1,26 +1,18 @@
 import { Link } from 'react-router-dom';
 import { Reveal } from '../motion/MotionPrimitives';
 import { ArrowRight } from 'lucide-react';
-import Threads from './Threads';
+import BackgroundPaths from '../kokonutui/background-paths';
 
 export function HeroSection() {
   return (
-    <div className="ap-hero-shell relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,rgba(242,169,30,0.12),transparent_56%),#090912] py-12 text-white md:py-20 lg:py-24">
-      <div className="absolute inset-0 z-0 opacity-90" aria-hidden="true">
-        <Threads
-          color="#fff4dd"
-          accentColor="#f2a91e"
-          lineCount={55}
-          thickness={0.6}
-          softness={1.3}
-          amplitude={1.7}
-          speed={0.6}
-          angle={25}
-          enableMouseInteraction
-          opacity={0.72}
-        />
-      </div>
-      <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,transparent_0%,rgba(9,9,18,0.22)_58%,rgba(9,9,18,0.82)_100%)]" aria-hidden="true" />
+    <BackgroundPaths
+      className="ap-hero-shell min-h-[430px] bg-[#090912] bg-[radial-gradient(ellipse_at_50%_0%,rgba(242,169,30,0.12),transparent_56%)] py-12 text-[#f6e5c4] md:min-h-[500px] md:py-16 lg:min-h-[540px] lg:py-20"
+      count={42}
+      spread={0.72}
+      angle={-8}
+      speed={0.45}
+      interactive
+    >
       <section className="relative z-10 mx-auto w-full max-w-4xl px-5 text-center md:px-6">
         <Reveal as="div" immediate delayIndex={0}>
           <h1 className="font-display text-[2.25rem] leading-[1.15] font-bold tracking-tight text-white md:text-[clamp(2.75rem,5vw,4.25rem)]">
@@ -52,6 +44,6 @@ export function HeroSection() {
           </div>
         </Reveal>
       </section>
-    </div>
+    </BackgroundPaths>
   );
 }
