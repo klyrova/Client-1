@@ -14,9 +14,9 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   LogOut,
   Plus,
-  UserRound,
 } from "lucide-react";
 import {
   animate,
@@ -113,10 +113,9 @@ const AVATAR_TONES = [
 
 const WHITESPACE = /\s+/;
 const PANEL_W = 288;
-const RADIUS = 16;
+const RADIUS = 20;
 const SPRING: Transition = { type: "spring", duration: 0.3, bounce: 0 };
 const INSTANT: Transition = { duration: 0 };
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const NAV_KEYS = new Set([
   "ArrowDown",
   "ArrowUp",
@@ -228,27 +227,15 @@ function Avatar({
   );
 }
 
-/**
- * The avatar, name and email. Rendered in the trigger while the menu is
- * closed and in the menu header while it is open; shared layout ids let the
- * three pieces travel between the two places.
- */
 function Identity({
-  uid,
-  shared,
   account,
   tone,
-  transition,
   stacked,
 }: {
-  uid: string;
-  shared: boolean;
   account: Account;
   tone: number;
-  transition: Transition;
   stacked: boolean;
 }) {
-  const hidden = shared ? undefined : "invisible";
   return (
     <span
       className={cn(
@@ -256,43 +243,26 @@ function Identity({
         stacked ? "flex-col items-start gap-3" : "items-center gap-2.5"
       )}
     >
-      <motion.span
-        className={cn("relative z-20 block", hidden)}
-        key={shared ? "avatar-shared" : "avatar-static"}
-        layoutId={shared ? `${uid}-avatar` : undefined}
-        transition={transition}
-      >
+      <span className="relative z-20 block">
         <Avatar
           account={account}
-          className={stacked ? "size-10" : "size-8"}
+          className="size-12 text-sm"
           tone={tone}
         />
-      </motion.span>
+      </span>
       <span className="flex min-w-0 flex-col text-left">
-        <motion.span
-          className={cn(
-            "relative z-20 block truncate font-medium text-sm text-zinc-900 leading-5 dark:text-zinc-100",
-            hidden
-          )}
-          key={shared ? "name-shared" : "name-static"}
-          layoutId={shared ? `${uid}-name` : undefined}
+        <span
+          className="relative z-20 block truncate text-lg font-bold leading-6 text-[#111827]"
           title={account.name}
-          transition={transition}
         >
           {account.name}
-        </motion.span>
-        <motion.span
-          className={cn(
-            "relative z-20 block truncate text-xs text-zinc-500 leading-4 dark:text-zinc-400",
-            hidden
-          )}
-          key={shared ? "email-shared" : "email-static"}
-          layoutId={shared ? `${uid}-email` : undefined}
+        </span>
+        <span
+          className="relative z-20 block truncate text-sm leading-5 text-[#64748b]"
           title={account.email}
-          transition={transition}
         >
           {account.email}
-        </motion.span>
+        </span>
       </span>
     </span>
   );
@@ -311,10 +281,7 @@ function SignOutButton({
 }) {
   return (
     <button
-      className={cn(
-        ITEM_CLASS,
-        "text-red-700 hover:bg-red-50 focus:bg-red-50 focus:text-red-800 dark:text-red-400 dark:focus:bg-red-950/40 dark:focus:text-red-300"
-      )}
+      className="ap-btn flex min-h-11 w-full items-center gap-3 rounded-full bg-[#fff1f1] px-3 py-1.5 text-left text-base font-semibold text-[#e42323] transition-colors hover:bg-[#ffe3e3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef4444]"
       data-menu-item=""
       data-row="sign-out"
       onClick={(event) => onComplete(viaOf(event))}
@@ -322,7 +289,9 @@ function SignOutButton({
       tabIndex={-1}
       type="button"
     >
-      <LogOut className="size-4" />
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#ffe0e0] text-[#e42323]">
+        <LogOut className="size-5" aria-hidden="true" />
+      </span>
       <span className="flex-1">Logout</span>
     </button>
   );
@@ -408,13 +377,11 @@ export default function ProfileDropdown({
   const closeSeq = useRef(0);
   const targetH = useRef(0);
 
-  // The panel's visible box. The two surface layers (border and fill) and the
-  // content all clip to it, so the menu grows out of the trigger's own
-  // rectangle without any layout work per frame.
+  // The panel's visible box. The surface layers and content clip to it while
+  // the menu expands without affecting page layout.
   const w = useMotionValue(0);
   const h = useMotionValue(0);
   const pageX = useMotionValue(0);
-  const bodyOpacity = useMotionValue(1);
   const outerClip = useMotionTemplate`inset(0px 0px calc(100% - ${h}px) calc(100% - ${w}px) round ${RADIUS}px)`;
   const innerClip = useMotionTemplate`inset(1px 1px calc(100% - ${h}px + 1px) calc(100% - ${w}px + 1px) round ${RADIUS - 1}px)`;
   const pageTransform = useMotionTemplate`translate3d(${pageX}px, 0, 0)`;
@@ -423,7 +390,6 @@ export default function ProfileDropdown({
     accounts[0] ?? { id: "guest", name: "Guest", email: "" };
   const tone = Math.max(0, accounts.indexOf(account));
   const others = accounts.filter((entry) => entry.id !== account.id);
-  const sharedTransition = instant ? INSTANT : SPRING;
   const sharedInPanel = phase === "open";
   const menuId = `${uid}-menu`;
 
@@ -458,7 +424,6 @@ export default function ProfileDropdown({
     setInstant(false);
     setPhase("closing");
     const seq = ++closeSeq.current;
-    animate(bodyOpacity, 0, { duration: 0.12, ease: EASE_OUT });
     animate(w, trigger.offsetWidth, SPRING);
     animate(h, trigger.offsetHeight, SPRING).then(() => {
       if (closeSeq.current === seq) {
@@ -491,16 +456,13 @@ export default function ProfileDropdown({
     if (instant) {
       w.jump(PANEL_W);
       h.jump(targetH.current);
-      bodyOpacity.jump(1);
     } else {
       if (!openIntent.current.resume) {
         w.jump(trigger.offsetWidth);
         h.jump(trigger.offsetHeight);
-        bodyOpacity.jump(0);
       }
       animate(w, PANEL_W, SPRING);
       animate(h, targetH.current, SPRING);
-      animate(bodyOpacity, 1, { duration: 0.2, delay: 0.05, ease: EASE_OUT });
     }
     const list = menuItems(main);
     const targets = {
@@ -641,10 +603,14 @@ export default function ProfileDropdown({
         aria-expanded={sharedInPanel}
         aria-haspopup="menu"
         aria-label={`Open profile menu for ${account.name}`}
-        className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e0a01a] bg-[#f3a712] text-[#17191d] shadow-sm outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d7920b] hover:bg-[#ffb51e] hover:shadow-md active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#f3a712] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fdfcf8]"
+        className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e0a01a] bg-[#f3a712] text-[#17191d] shadow-sm ring-4 ring-[#fdf3df] outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d7920b] hover:bg-[#ffb51e] hover:ring-[#fbe6b2] hover:shadow-md active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#f3a712] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fdfcf8]"
         onClick={(event) => {
           const via = viaOf(event);
-          openMenu(via, via === "keyboard" ? "first" : "menu");
+          if (phaseRef.current === "open") {
+            closeMenu(via, true);
+          } else {
+            openMenu(via, via === "keyboard" ? "first" : "menu");
+          }
         }}
         onKeyDown={(event) => {
           // Enter still held from signing out must not open it again.
@@ -660,17 +626,21 @@ export default function ProfileDropdown({
         ref={triggerRef}
         type="button"
       >
-        <UserRound aria-hidden="true" className="size-5" />
+        <Avatar account={account} className="size-9 text-sm" tone={tone} />
       </button>
 
       {phase === "closed" ? null : (
         <div
-          className="pointer-events-none absolute top-0 right-0 z-10"
+          className="pointer-events-none absolute top-[calc(100%+12px)] right-0 z-10"
           style={{ width: PANEL_W }}
         >
+          <span
+            aria-hidden="true"
+            className="absolute -top-2 right-5 z-20 size-4 rotate-45 border-l border-t border-[#e8e6df] bg-white"
+          />
           <div
             aria-hidden="true"
-            className="absolute inset-0 [filter:drop-shadow(0_12px_24px_rgb(0_0_0/0.08))_drop-shadow(0_2px_4px_rgb(0_0_0/0.04))] dark:[filter:drop-shadow(0_12px_28px_rgb(0_0_0/0.5))]"
+            className="absolute inset-0 [filter:drop-shadow(0_22px_48px_rgb(13_27_42/0.18))_drop-shadow(0_4px_10px_rgb(13_27_42/0.08))]"
           >
             <motion.div
               className="absolute inset-0 bg-[#e8e6df]"
@@ -700,38 +670,22 @@ export default function ProfileDropdown({
                 ref={mainRef}
                 style={{ width: PANEL_W }}
               >
-                <div className="px-2.5 pt-2.5 pb-3">
-                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                    Profile
-                  </span>
-                  <div className="flex items-start justify-between">
-                    <Identity
-                      account={account}
-                      shared={sharedInPanel}
-                      stacked
-                      tone={tone}
-                      transition={sharedTransition}
-                      uid={uid}
+                <div className="px-3 pt-3 pb-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <Identity account={account} stacked={false} tone={tone} />
+                    <ChevronUp
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-[#475569]"
                     />
-                    {account.plan ? (
-                      <motion.span
-                        className="shrink-0 pt-0.5 text-xs text-zinc-500 dark:text-zinc-400"
-                        style={{ opacity: bodyOpacity }}
-                      >
-                        {account.plan}
-                      </motion.span>
-                    ) : null}
                   </div>
                 </div>
                 <motion.div
                   aria-label={account.name}
-                  className="outline-none"
+                  className="px-3 pb-3 outline-none"
                   id={menuId}
                   role="menu"
-                  style={{ opacity: bodyOpacity }}
                   tabIndex={-1}
                 >
-                  <Separator />
                   {items.map((item, index) => (
                     <LinkItem
                       index={index}
@@ -804,7 +758,6 @@ export default function ProfileDropdown({
                   aria-label="Switch account"
                   className="outline-none"
                   role="menu"
-                  style={{ opacity: bodyOpacity }}
                   tabIndex={-1}
                 >
                   <button
