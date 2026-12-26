@@ -132,6 +132,13 @@ type Phase = "closed" | "open" | "closing";
 type Page = "main" | "accounts";
 type Via = "pointer" | "keyboard";
 
+function isMobileViewport() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 767px)").matches
+  );
+}
+
 function initialsOf(account: Account) {
   if (account.initials) {
     return account.initials;
@@ -402,7 +409,7 @@ export default function ProfileDropdown({
     }
     openIntent.current = { focus, resume: phaseRef.current === "closing" };
     closeSeq.current += 1;
-    setInstant(via === "keyboard" || reduced);
+    setInstant(via === "keyboard" || reduced || isMobileViewport());
     setPage("main");
     setPhase("open");
     setOpenSeq((seq) => seq + 1);
@@ -416,7 +423,7 @@ export default function ProfileDropdown({
     if (returnFocus) {
       trigger?.focus({ preventScroll: true });
     }
-    if (via === "keyboard" || reduced || !trigger) {
+    if (via === "keyboard" || reduced || isMobileViewport() || !trigger) {
       setInstant(true);
       setPhase("closed");
       return;
@@ -482,7 +489,7 @@ export default function ProfileDropdown({
     }
     const x = page === "main" ? 0 : -PANEL_W;
     targetH.current = el.offsetHeight;
-    if (reduced) {
+    if (reduced || instant || isMobileViewport()) {
       pageX.jump(x);
       h.jump(targetH.current);
     } else {
@@ -520,7 +527,7 @@ export default function ProfileDropdown({
         return;
       }
       targetH.current = next;
-      animate(h, next, reduced ? INSTANT : SPRING);
+      animate(h, next, reduced || instant || isMobileViewport() ? INSTANT : SPRING);
     });
     for (const el of [mainRef.current, accountsRef.current]) {
       if (el) {
@@ -663,7 +670,7 @@ export default function ProfileDropdown({
             >
               <div
                 className={cn(
-                  "shrink-0 p-1.5 transition-opacity duration-100 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "shrink-0 p-1.5 transition-opacity duration-0 ease-[cubic-bezier(0.23,1,0.32,1)] md:duration-100",
                   page !== "main" && "opacity-0"
                 )}
                 inert={page !== "main"}
@@ -747,7 +754,7 @@ export default function ProfileDropdown({
 
               <div
                 className={cn(
-                  "shrink-0 p-1.5 transition-opacity duration-100 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "shrink-0 p-1.5 transition-opacity duration-0 ease-[cubic-bezier(0.23,1,0.32,1)] md:duration-100",
                   page !== "accounts" && "opacity-0"
                 )}
                 inert={page !== "accounts"}
