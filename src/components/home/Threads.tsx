@@ -43,9 +43,13 @@ export default function Threads({
     let running = true;
     let visible = true;
     let lastFrame = 0;
+    let prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     let width = 1;
     let height = 1;
     let time = 0;
+    let scheduleDraw = () => {};
     const mouse = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
 
     const resize = () => {
@@ -61,22 +65,27 @@ export default function Threads({
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (!enableMouseInteraction) return;
+      if (!enableMouseInteraction || prefersReducedMotion) return;
       const rect = container.getBoundingClientRect();
       mouse.targetX = (event.clientX - rect.left) / Math.max(1, rect.width);
       mouse.targetY = (event.clientY - rect.top) / Math.max(1, rect.height);
     };
 
     const draw = (now = 0) => {
-      frame = requestAnimationFrame(draw);
+      frame = 0;
       if (!running || !visible || document.hidden) return;
-      if (now - lastFrame < 1000 / 30) return;
+      if (!prefersReducedMotion && now - lastFrame < 1000 / 30) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
       lastFrame = now;
       context.clearRect(0, 0, width, height);
 
-      mouse.x += (mouse.targetX - mouse.x) * 0.045;
-      mouse.y += (mouse.targetY - mouse.y) * 0.045;
-      time += 0.009 * speed;
+      if (!prefersReducedMotion) {
+        mouse.x += (mouse.targetX - mouse.x) * 0.045;
+        mouse.y += (mouse.targetY - mouse.y) * 0.045;
+        time += 0.009 * speed;
+      }
 
       context.save();
       context.translate(width * 0.5, height * 0.5);
@@ -117,24 +126,71 @@ export default function Threads({
         context.stroke();
       }
       context.restore();
+
+      if (!prefersReducedMotion) {
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    scheduleDraw = () => {
+      if (running && visible && !document.hidden && frame === 0) {
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const onResize = () => {
+      resize();
+      lastFrame = 0;
+      scheduleDraw();
+    };
+
+    const onDocumentVisibilityChange = () => {
+      if (document.hidden && frame !== 0) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else {
+        scheduleDraw();
+      }
+    };
+
+    const motionPreference = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    );
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+      if (frame !== 0) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      scheduleDraw();
     };
 
     resize();
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(onResize);
     observer.observe(container);
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) {
+        scheduleDraw();
+      } else if (frame !== 0) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
     });
     visibilityObserver.observe(container);
     container.addEventListener('pointermove', onPointerMove);
-    frame = requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', onDocumentVisibilityChange);
+    motionPreference.addEventListener('change', onMotionPreferenceChange);
+    scheduleDraw();
 
     return () => {
       running = false;
-      cancelAnimationFrame(frame);
+      if (frame !== 0) cancelAnimationFrame(frame);
       observer.disconnect();
       visibilityObserver.disconnect();
       container.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onDocumentVisibilityChange);
+      motionPreference.removeEventListener('change', onMotionPreferenceChange);
     };
   }, [accentColor, angle, amplitude, color, enableMouseInteraction, lineCount, opacity, softness, speed, thickness]);
 

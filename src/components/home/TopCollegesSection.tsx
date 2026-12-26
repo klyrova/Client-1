@@ -207,7 +207,7 @@ export function TopCollegesSection({
               {displayedRows.map((row) => (
                 <article
                   key={`${row.collegeId}-${row.rank}`}
-                  className="rounded-xl border border-line bg-surface px-3.5 py-3 shadow-[0_1px_2px_rgba(13,27,42,0.04)]"
+                  className="ap-card-hover rounded-xl border border-line bg-surface px-3.5 py-3 shadow-[0_1px_2px_rgba(13,27,42,0.04)]"
                 >
                   <div className="grid grid-cols-[32px_minmax(0,1fr)_auto] items-start gap-2.5">
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line-subtle bg-canvas text-[11px] font-semibold text-ink-muted tabular-nums">

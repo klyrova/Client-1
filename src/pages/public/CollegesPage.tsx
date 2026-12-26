@@ -17,6 +17,7 @@ import {
   type CollegesCatalogData,
 } from '../../lib/catalogData';
 import { formatInr } from '../../lib/media';
+import { Reveal } from '../../components/motion/MotionPrimitives';
 
 const RANK_OPTIONS = [
   { value: '', label: 'Any rank' },
@@ -364,7 +365,7 @@ export function CollegesPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-6 md:py-10 lg:py-12">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <Reveal immediate className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-[34px]">
             Colleges
@@ -399,7 +400,7 @@ export function CollegesPage() {
             Filters
           </button>
         </div>
-      </div>
+      </Reveal>
 
       {catalog.errors.length > 0 && (
         <div
@@ -411,7 +412,7 @@ export function CollegesPage() {
       )}
 
       {mobileFiltersOpen && (
-        <div className="mt-4 rounded-2xl border border-line bg-surface p-5 shadow-xs lg:hidden">
+        <div className="ap-dropdown-enter mt-4 rounded-2xl border border-line bg-surface p-5 shadow-xs lg:hidden">
           <div className="mb-3 flex justify-end">
             <button
               type="button"
@@ -426,7 +427,7 @@ export function CollegesPage() {
         </div>
       )}
 
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-12">
+      <Reveal className="mt-8 grid items-start gap-8 lg:grid-cols-12">
         {/* Desktop filters sidebar */}
         <aside className="hidden rounded-2xl border border-line bg-surface p-5 shadow-xs lg:sticky lg:top-28 lg:col-span-3 lg:block">
           {filtersContent}
@@ -496,7 +497,7 @@ export function CollegesPage() {
                   return (
                     <li
                       key={college.id}
-                      className="flex flex-col gap-3.5 px-4 py-4 transition-colors hover:bg-canvas/60 sm:flex-row sm:items-center sm:justify-between md:gap-4 md:px-5 md:py-5"
+                      className="ap-row-hover flex flex-col gap-3.5 px-4 py-4 transition-colors hover:bg-canvas/60 sm:flex-row sm:items-center sm:justify-between md:gap-4 md:px-5 md:py-5"
                     >
                       <div className="flex min-w-0 items-start gap-4">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line-subtle bg-canvas">
@@ -565,7 +566,7 @@ export function CollegesPage() {
             </div>
           )}
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

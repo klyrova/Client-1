@@ -84,7 +84,7 @@ export function AdminOverviewPage() {
           <Link
             key={label}
             to={to}
-            className="rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-navy/30"
+            className="ap-card-hover rounded-2xl border border-line bg-surface p-5 shadow-xs transition-colors hover:border-navy/30"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-ink-muted">{label}</span>

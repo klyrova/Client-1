@@ -20,7 +20,7 @@ export function SupabaseConnectModal({ isOpen, onClose }: { isOpen: boolean; onC
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl border border-line">
+      <div className="ap-modal-enter w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl border border-line">
         <div className="flex items-center justify-between pb-4 border-b border-line">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-soft text-gold">

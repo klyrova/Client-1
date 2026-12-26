@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { BrandMark } from '../BrandMark';
 import { AdminNotificationsCenter } from '../admin/AdminNotificationsCenter';
 import { DesktopAdminAccountMenu } from '../admin/DesktopAdminAccountMenu';
+import { PageTransition } from '../motion/MotionPrimitives';
 
 const adminNavItems = [
   { label: 'Overview', to: '/admin/overview' },
@@ -20,6 +21,7 @@ const adminNavItems = [
 export function AdminLayout() {
   const { signOut } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
@@ -130,7 +132,9 @@ export function AdminLayout() {
         </header>
 
         <main className="min-w-0 flex-1 bg-canvas">
-          <Outlet />
+          <PageTransition transitionKey={pathname}>
+            <Outlet />
+          </PageTransition>
         </main>
       </div>
     </div>

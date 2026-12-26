@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { FallbackImage } from '../../components/FallbackImage';
 import { useAuth } from '../../context/AuthContext';
+import { FadeUp } from '../../components/motion/MotionPrimitives';
 import {
   addCompareSlug,
   getCompareSlugs,
@@ -143,14 +144,16 @@ export function SavedPage() {
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {items.map((college) => {
+          {items.map((college, index) => {
             const location = [college.city, college.state].filter(Boolean).join(', ');
             const inCompare = compareSlugs.includes(college.slug);
 
             return (
-              <article
+              <FadeUp
                 key={college.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xs"
+                as="article"
+                delayIndex={index}
+                className="ap-card-hover flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xs"
               >
                 <Link
                   to={`/colleges/${encodeURIComponent(college.slug)}`}
@@ -248,7 +251,7 @@ export function SavedPage() {
                     </button>
                   </div>
                 </div>
-              </article>
+              </FadeUp>
             );
           })}
         </div>

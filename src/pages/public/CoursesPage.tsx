@@ -18,6 +18,7 @@ import {
   getCollegeInitials,
   type CoursesCatalogData,
 } from '../../lib/catalogData';
+import { FadeUp, Reveal } from '../../components/motion/MotionPrimitives';
 
 function getStreamIcon(name: string) {
   const lower = name.toLowerCase();
@@ -96,14 +97,14 @@ export function CoursesPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-6 md:py-10 lg:py-12">
-      <div className="max-w-xl">
+      <Reveal immediate className="max-w-xl">
         <h1 className="font-display text-[28px] font-bold tracking-tight text-ink md:text-[34px]">
           Courses
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted md:mt-2 md:text-[15px]">
           Choose a stream, then select a course to see published colleges offering it.
         </p>
-      </div>
+      </Reveal>
 
       {catalog.errors.length > 0 && (
         <div
@@ -210,66 +211,72 @@ export function CoursesPage() {
               </div>
             ) : (
               <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
-                {activeStream.courses.map((course) => {
+                {activeStream.courses.map((course, index) => {
                   const isSelected = activeCourse?.id === course.id;
                   return (
-                    <button
+                    <FadeUp
                       key={course.id}
-                      type="button"
-                      onClick={() => selectCourse(activeStream.slug, course.slug)}
-                      className={`flex h-full min-h-[44px] flex-col rounded-2xl bg-surface p-4 text-left transition-all md:p-5 ${
-                        isSelected
-                          ? 'border-2 border-navy shadow-sm'
-                          : 'border border-line shadow-xs hover:border-navy/30'
-                      }`}
+                      as="div"
+                      delayIndex={index}
+                      className="h-full"
                     >
-                      <div className="flex w-full items-start justify-between gap-2">
-                        <span className="min-w-0 break-words font-display text-lg font-bold text-ink">
-                          {course.shortName}
-                        </span>
-                        <span
-                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                            isSelected
-                              ? 'bg-navy text-white'
-                              : 'border border-line bg-canvas text-ink-muted'
-                          }`}
-                        >
-                          {isSelected ? 'Selected' : 'View colleges'}
-                        </span>
-                      </div>
-
-                      {course.name !== course.shortName && (
-                        <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                          {course.name}
-                        </p>
-                      )}
-
-                      <div className="mt-auto pt-4">
-                        <div className="border-t border-line-subtle pt-3.5 text-xs text-ink-muted space-y-1.5">
-                          {course.level && (
-                            <p className="flex items-center gap-1.5">
-                              <Award className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
-                              <span className="truncate">{course.level}</span>
-                            </p>
-                          )}
-                          {course.duration && (
-                            <p className="flex items-center gap-1.5">
-                              <Clock className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
-                              <span>{course.duration}</span>
-                            </p>
-                          )}
-                          {!course.level && !course.duration && (
-                            <p className="flex items-center gap-1.5 tabular-nums">
-                              <GraduationCap className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
-                              <span>
-                                {course.colleges.length}{' '}
-                                {course.colleges.length === 1 ? 'college' : 'colleges'}
-                              </span>
-                            </p>
-                          )}
+                      <button
+                        type="button"
+                        onClick={() => selectCourse(activeStream.slug, course.slug)}
+                        className={`ap-card-hover flex h-full min-h-[44px] w-full flex-col rounded-2xl bg-surface p-4 text-left transition-all md:p-5 ${
+                          isSelected
+                            ? 'border-2 border-navy shadow-sm'
+                            : 'border border-line shadow-xs hover:border-navy/30'
+                        }`}
+                      >
+                        <div className="flex w-full items-start justify-between gap-2">
+                          <span className="min-w-0 break-words font-display text-lg font-bold text-ink">
+                            {course.shortName}
+                          </span>
+                          <span
+                            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              isSelected
+                                ? 'bg-navy text-white'
+                                : 'border border-line bg-canvas text-ink-muted'
+                            }`}
+                          >
+                            {isSelected ? 'Selected' : 'View colleges'}
+                          </span>
                         </div>
-                      </div>
-                    </button>
+
+                        {course.name !== course.shortName && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                            {course.name}
+                          </p>
+                        )}
+
+                        <div className="mt-auto pt-4">
+                          <div className="space-y-1.5 border-t border-line-subtle pt-3.5 text-xs text-ink-muted">
+                            {course.level && (
+                              <p className="flex items-center gap-1.5">
+                                <Award className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
+                                <span className="truncate">{course.level}</span>
+                              </p>
+                            )}
+                            {course.duration && (
+                              <p className="flex items-center gap-1.5">
+                                <Clock className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
+                                <span>{course.duration}</span>
+                              </p>
+                            )}
+                            {!course.level && !course.duration && (
+                              <p className="flex items-center gap-1.5 tabular-nums">
+                                <GraduationCap className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
+                                <span>
+                                  {course.colleges.length}{' '}
+                                  {course.colleges.length === 1 ? 'college' : 'colleges'}
+                                </span>
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </button>
+                    </FadeUp>
                   );
                 })}
               </div>
@@ -278,7 +285,7 @@ export function CoursesPage() {
 
           {/* Colleges offering selected course */}
           {activeCourse && !isLoading && (
-            <section>
+            <Reveal as="section" delayIndex={1}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                   Colleges offering {activeCourse.shortName}
@@ -337,7 +344,7 @@ export function CoursesPage() {
                   })}
                 </ul>
               </div>
-            </section>
+            </Reveal>
           )}
         </div>
       </div>

@@ -583,7 +583,7 @@ export function CollegeDetailPage() {
                       key={img.id}
                       type="button"
                       onClick={() => setLightboxImage(img)}
-                      className="group overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5"
+                      className="ap-card-hover group overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden bg-canvas">
                         <FallbackImage
@@ -622,7 +622,7 @@ export function CollegeDetailPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-surface shadow-lg"
+            className="ap-modal-enter relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-surface shadow-lg"
           >
             <button
               type="button"

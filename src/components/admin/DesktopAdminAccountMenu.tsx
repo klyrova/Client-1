@@ -102,7 +102,7 @@ export function DesktopAdminAccountMenu() {
         <div
           role="menu"
           aria-label="Admin navigation"
-          className="absolute right-0 top-[calc(100%+10px)] z-50 w-72 origin-top-right rounded-2xl border border-line bg-white p-1.5 shadow-[0_16px_40px_rgba(13,27,42,0.16)]"
+          className="ap-dropdown-enter absolute right-0 top-[calc(100%+10px)] z-50 w-72 origin-top-right rounded-2xl border border-line bg-white p-1.5 shadow-[0_16px_40px_rgba(13,27,42,0.16)]"
         >
           <div className="flex items-center gap-3 px-3 py-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white">

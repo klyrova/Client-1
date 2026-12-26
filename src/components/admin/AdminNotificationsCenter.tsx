@@ -388,7 +388,7 @@ export function AdminNotificationsCenter() {
           <div
             role="region"
             aria-label="Admin notifications"
-            className="fixed left-3 right-3 top-[3.75rem] z-50 flex max-h-[min(75dvh,28rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface text-ink shadow-lg md:absolute md:left-auto md:right-0 md:top-full md:mt-2 md:w-96"
+            className="ap-dropdown-enter fixed left-3 right-3 top-[3.75rem] z-50 flex max-h-[min(75dvh,28rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface text-ink shadow-lg md:absolute md:left-auto md:right-0 md:top-full md:mt-2 md:w-96"
           >
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 py-3">
               <div className="flex items-center gap-2">

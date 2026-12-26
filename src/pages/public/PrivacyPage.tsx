@@ -1,3 +1,5 @@
+import { Reveal } from '../../components/motion/MotionPrimitives';
+
 const sections = [
   {
     id: 'information-collected',
@@ -61,15 +63,20 @@ export function PrivacyPage() {
         </nav>
 
         <div className="mt-8 space-y-6 md:mt-10 md:space-y-8">
-          {sections.map((section) => (
-            <section key={section.id} id={section.id} className="scroll-mt-28">
-              <h2 className="font-display text-lg font-bold text-ink md:text-xl">
-                {section.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted md:mt-2.5">
-                {section.body}
-              </p>
-            </section>
+          {sections.map((section, index) => (
+            <Reveal
+              key={section.id}
+              delayIndex={index}
+            >
+              <section id={section.id} className="scroll-mt-28">
+                <h2 className="font-display text-lg font-bold text-ink md:text-xl">
+                  {section.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted md:mt-2.5">
+                  {section.body}
+                </p>
+              </section>
+            </Reveal>
           ))}
         </div>
       </article>

@@ -5,11 +5,11 @@ import Threads from './Threads';
 
 export function HeroSection() {
   return (
-    <div className="relative isolate overflow-hidden bg-[#090912] text-white py-12 md:py-20 lg:py-24">
+    <div className="ap-hero-shell relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,rgba(242,169,30,0.12),transparent_56%),#090912] py-12 text-white md:py-20 lg:py-24">
       <div className="absolute inset-0 z-0 opacity-90" aria-hidden="true">
         <Threads
-          color="#d9d8ff"
-          accentColor="#ec4899"
+          color="#fff4dd"
+          accentColor="#f2a91e"
           lineCount={55}
           thickness={0.6}
           softness={1.3}
