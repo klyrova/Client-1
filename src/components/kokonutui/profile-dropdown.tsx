@@ -114,7 +114,7 @@ const AVATAR_TONES = [
 const WHITESPACE = /\s+/;
 const PANEL_W = 288;
 const RADIUS = 20;
-const SPRING: Transition = { type: "spring", duration: 0.3, bounce: 0 };
+const SPRING: Transition = { type: "spring", duration: 0.16, bounce: 0 };
 const INSTANT: Transition = { duration: 0 };
 const NAV_KEYS = new Set([
   "ArrowDown",
@@ -663,7 +663,7 @@ export default function ProfileDropdown({
             >
               <div
                 className={cn(
-                  "shrink-0 p-1.5 transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "shrink-0 p-1.5 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   page !== "main" && "opacity-0"
                 )}
                 inert={page !== "main"}
@@ -747,7 +747,7 @@ export default function ProfileDropdown({
 
               <div
                 className={cn(
-                  "shrink-0 p-1.5 transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "shrink-0 p-1.5 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   page !== "accounts" && "opacity-0"
                 )}
                 inert={page !== "accounts"}
