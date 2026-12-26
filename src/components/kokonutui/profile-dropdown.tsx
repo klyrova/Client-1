@@ -106,7 +106,7 @@ const SAMPLE_ACCOUNTS: Account[] = [
 ];
 
 const AVATAR_TONES = [
-  "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900",
+  "bg-[#f3a712] text-[#17191d]",
   "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-100",
   "bg-zinc-100 text-zinc-500 ring-1 ring-zinc-200 ring-inset dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700",
 ];
@@ -641,7 +641,7 @@ export default function ProfileDropdown({
         aria-expanded={sharedInPanel}
         aria-haspopup="menu"
         aria-label={`Open profile menu for ${account.name}`}
-        className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e8e6df] bg-white text-[#34363b] shadow-sm outline-none transition-colors duration-150 hover:border-[#d5d7dc] hover:bg-[#fdfcf8] focus-visible:ring-2 focus-visible:ring-[#f3a712] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fdfcf8]"
+        className="grid size-11 shrink-0 place-items-center rounded-full border border-[#e0a01a] bg-[#f3a712] text-[#17191d] shadow-sm outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d7920b] hover:bg-[#ffb51e] hover:shadow-md active:translate-y-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#f3a712] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fdfcf8]"
         onClick={(event) => {
           const via = viaOf(event);
           openMenu(via, via === "keyboard" ? "first" : "menu");
@@ -673,11 +673,11 @@ export default function ProfileDropdown({
             className="absolute inset-0 [filter:drop-shadow(0_12px_24px_rgb(0_0_0/0.08))_drop-shadow(0_2px_4px_rgb(0_0_0/0.04))] dark:[filter:drop-shadow(0_12px_28px_rgb(0_0_0/0.5))]"
           >
             <motion.div
-              className="absolute inset-0 bg-zinc-200 dark:bg-zinc-800"
+              className="absolute inset-0 bg-[#e8e6df]"
               style={{ clipPath: outerClip }}
             />
             <motion.div
-              className="absolute inset-0 bg-white dark:bg-zinc-900"
+              className="absolute inset-0 bg-white"
               style={{ clipPath: innerClip }}
             />
           </div>

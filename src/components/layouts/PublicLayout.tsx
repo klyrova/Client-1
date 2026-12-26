@@ -54,7 +54,7 @@ export function PublicLayout() {
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       {/* Sticky dark navy navbar + announcement marquee */}
       <div className="sticky top-0 z-40">
-      <header className="relative border-b border-[#e8e6df] bg-[#fdfcf8]/95 text-[#1b1d20] backdrop-blur-xl">
+      <header className="relative z-20 border-b border-[#e8e6df] bg-[#fdfcf8]/95 text-[#1b1d20] backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
           <Link
             to="/"
