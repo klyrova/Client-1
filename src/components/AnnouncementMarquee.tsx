@@ -91,8 +91,8 @@ export function AnnouncementMarquee() {
     isDuplicate: boolean,
   ) => {
     const content = (
-      <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-medium text-ink">
-        <Megaphone className="h-3.5 w-3.5 shrink-0 text-gold-hover" aria-hidden="true" />
+      <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-medium text-white">
+        <Megaphone className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
         <span>{item.text}</span>
       </span>
     );
@@ -106,7 +106,7 @@ export function AnnouncementMarquee() {
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
           tabIndex={isDuplicate ? -1 : undefined}
-          className="shrink-0 px-8 hover:underline"
+          className="shrink-0 px-8 transition-colors hover:text-gold hover:underline"
         >
           {content}
         </a>
@@ -132,14 +132,14 @@ export function AnnouncementMarquee() {
       onPointerUp={() => setIsTouchPaused(false)}
       onPointerCancel={() => setIsTouchPaused(false)}
       onPointerLeave={() => setIsTouchPaused(false)}
-      className="ap-marquee-group overflow-hidden border-b border-marquee-border bg-marquee"
+      className="ap-marquee-group overflow-hidden border-b border-[#1c3045] bg-[#09131f]"
     >
       {isLoading ? (
         <div className="mx-auto flex h-9 w-full max-w-6xl items-center justify-center px-4 sm:px-6">
-          <div className="ap-skeleton h-2.5 w-64 rounded bg-gold-border/60" />
+          <div className="ap-skeleton h-2.5 w-64 rounded bg-white/15" />
         </div>
       ) : items.length === 0 ? (
-        <div className="mx-auto flex h-9 w-full max-w-6xl items-center justify-center px-4 text-xs text-ink-muted sm:px-6">
+        <div className="mx-auto flex h-9 w-full max-w-6xl items-center justify-center px-4 text-xs text-white/70 sm:px-6">
           <span>No announcements at the moment.</span>
         </div>
       ) : (
