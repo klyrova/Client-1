@@ -4,6 +4,7 @@ import { LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { BrandMark } from '../BrandMark';
 import { AdminNotificationsCenter } from '../admin/AdminNotificationsCenter';
+import { DesktopAdminAccountMenu } from '../admin/DesktopAdminAccountMenu';
 
 const adminNavItems = [
   { label: 'Overview', to: '/admin/overview' },
@@ -92,10 +93,6 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-canvas text-ink">
-      <aside className="hidden w-60 shrink-0 md:sticky md:top-0 md:block md:h-dvh">
-        {sidebarContent}
-      </aside>
-
       {sidebarOpen && (
         <div className="fixed inset-0 z-40 flex md:hidden">
           <button
@@ -126,7 +123,10 @@ export function AdminLayout() {
             </span>
           </div>
 
-          <AdminNotificationsCenter />
+          <div className="flex items-center gap-2">
+            <AdminNotificationsCenter />
+            <DesktopAdminAccountMenu />
+          </div>
         </header>
 
         <main className="min-w-0 flex-1 bg-canvas">
