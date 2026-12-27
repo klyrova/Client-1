@@ -4,41 +4,46 @@ import { ArrowRight } from 'lucide-react';
 export function HeroSection() {
   return (
     <section
-      className="ap-hero-shell relative isolate flex min-h-[460px] items-center overflow-hidden bg-[#eaf4ff] bg-cover bg-[position:72%_center] py-9 md:min-h-[500px] md:bg-center md:py-16 lg:min-h-[540px] lg:py-20"
+      className="ap-hero-shell relative isolate flex min-h-[max(34rem,calc(100svh-8rem))] items-center overflow-hidden bg-[#cfe4fb] bg-cover bg-[position:72%_center] py-8 md:min-h-[max(38rem,calc(100svh-8.5rem))] md:bg-center md:py-16"
       style={{ backgroundImage: "url('/assets/frontimage.webp')" }}
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#edf6ff]/95 via-[#edf6ff]/85 to-[#edf6ff]/35 md:from-[#edf6ff]/95 md:via-[#edf6ff]/78 md:to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/25 via-transparent to-white/15"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-white/20 via-transparent to-white/10"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_38%,rgba(255,255,255,0.2),transparent_42%)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-left sm:px-5 md:px-8 lg:px-12">
-        <h1 className="max-w-2xl font-display text-[clamp(2rem,7vw,2.65rem)] leading-[1.12] font-bold tracking-tight text-[#0d1b2a] md:text-[clamp(2.75rem,5vw,4.25rem)]">
-          Clear guidance for choosing the right <span className="text-gold">college</span> and course.
-        </h1>
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center px-4 sm:px-6 md:grid-cols-12 md:px-8 lg:px-12">
+        <div className="max-w-3xl rounded-[1.75rem] border border-white/70 bg-white/70 p-6 shadow-[0_24px_80px_rgba(13,27,42,0.2)] backdrop-blur-xl sm:p-8 md:col-span-8 md:p-10 lg:col-span-7">
+          <p className="text-xs font-bold tracking-[0.18em] text-[#7a5a18] uppercase">
+            College guidance, made clear
+          </p>
+          <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.65rem,6.1vw,5rem)] leading-[0.98] font-bold tracking-[-0.045em] text-[#0d1b2a]">
+            Clear guidance for choosing the right <span className="text-[#b87908]">college</span> and course.
+          </h1>
 
-        <p className="mt-4 max-w-xl text-[0.98rem] leading-[1.65] text-[#334155] sm:mt-5 sm:text-base md:max-w-2xl md:text-lg md:leading-relaxed">
-          Structured, data-backed counselling for Indian students and parents—helping you compare cutoffs, fees, and career outcomes with calm clarity.
-        </p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg">
+            Structured, data-backed counselling for Indian students and parents—helping you compare cutoffs, fees, and career outcomes with calm clarity.
+          </p>
 
-        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center md:mt-10 md:gap-3.5">
-          <Link
-            to="/colleges"
-            className="ap-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-md transition-all hover:bg-gold-hover sm:w-auto"
-          >
-            Explore colleges
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            to="/counselling"
-            className="ap-btn inline-flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#0d1b2a]/20 bg-white/75 px-7 py-3.5 text-sm font-semibold text-[#0d1b2a] transition-all hover:border-[#0d1b2a]/35 hover:bg-white sm:w-auto"
-          >
-            Talk to a counsellor
-          </Link>
+          <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <Link
+              to="/colleges"
+              className="ap-btn inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-semibold text-navy shadow-[0_10px_24px_rgba(242,169,30,0.24)] transition-all hover:bg-gold-hover sm:w-auto"
+            >
+              Explore colleges
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/counselling"
+              className="ap-btn inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/80 bg-white/75 px-7 py-3 text-sm font-semibold text-[#0d1b2a] transition-all hover:bg-white sm:w-auto"
+            >
+              Talk to a counsellor
+            </Link>
+          </div>
         </div>
       </div>
     </section>

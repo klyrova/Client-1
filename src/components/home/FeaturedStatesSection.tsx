@@ -21,47 +21,47 @@ export function FeaturedStatesSection({
   return (
     <section
       id="choose-state"
-      className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
+      className="mx-auto w-full max-w-7xl scroll-mt-28 px-5 py-14 md:px-8 md:py-20"
     >
       <SlideLeft delayIndex={0}>
-        <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
+        <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
           Choose your state
         </h2>
-        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-muted">
           Explore featured states and the colleges located across each one.
         </p>
       </SlideLeft>
 
       {isLoading ? (
-        <div className="mt-6 grid grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-5">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {Array.from({ length: 3 }).map((_, idx) => (
-            <div key={idx} className="ap-skeleton h-28 rounded-xl md:h-32 md:rounded-2xl" />
+            <div key={idx} className="ap-skeleton h-36 rounded-2xl" />
           ))}
         </div>
       ) : states.length === 0 ? (
-        <FadeUp delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
+        <FadeUp delayIndex={1} className="mt-8 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
           {!configured
             ? 'Connect your Supabase project to load featured states.'
             : 'No states are featured yet.'}
         </FadeUp>
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
             {displayedStates.map((state, idx) => (
               <FadeUp key={state.id} delayIndex={idx} className="flex">
                 <Link
                   to={`/colleges?state=${encodeURIComponent(state.slug)}`}
-                  className="ap-card-hover group flex min-h-28 w-full items-center gap-4 rounded-xl border border-line bg-surface p-4 shadow-xs transition-all duration-300 hover:border-navy/30 hover:-translate-y-0.5 md:min-h-32 md:rounded-2xl md:p-5"
+                  className="ap-card-hover group flex min-h-36 w-full items-center gap-5 rounded-2xl border border-line bg-white/90 p-5 shadow-[0_12px_32px_rgba(13,27,42,0.06)] transition-all duration-300 hover:border-navy/30 hover:-translate-y-0.5 md:p-6"
                 >
-                  <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold-soft text-navy transition-colors group-hover:bg-gold md:size-14">
-                    <Building2 className="h-6 w-6" aria-hidden="true" />
+                  <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold-soft text-navy transition-colors group-hover:bg-gold">
+                    <Building2 className="h-7 w-7" aria-hidden="true" />
                   </div>
                   <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="truncate font-display text-[13px] font-bold text-ink md:text-base">
+                      <h3 className="truncate font-display text-lg font-bold text-ink">
                         {state.name}
                       </h3>
-                      <p className="mt-0.5 text-[10px] text-ink-muted tabular-nums md:text-xs">
+                      <p className="mt-1 text-xs text-ink-muted tabular-nums">
                         {state.collegeCount} {state.collegeCount === 1 ? 'college' : 'colleges'}
                       </p>
                     </div>
@@ -73,7 +73,7 @@ export function FeaturedStatesSection({
           </div>
 
           {states.length > 3 && (
-            <div className="mt-5 text-center">
+            <div className="mt-6 text-center">
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
