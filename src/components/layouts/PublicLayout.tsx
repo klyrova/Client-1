@@ -128,7 +128,7 @@ export function PublicLayout() {
             )}
             <Link
               to="/counselling"
-              className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-[#101c2b] py-1 pl-1 pr-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#1b3146] max-[380px]:gap-1 max-[380px]:px-2 sm:min-h-10 sm:pr-3.5 sm:text-xs"
+              className="hidden min-h-9 shrink-0 items-center gap-2 rounded-full bg-[#101c2b] py-1 pl-1 pr-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#1b3146] md:inline-flex sm:min-h-10 sm:pr-3.5 sm:text-xs"
             >
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#f5ad18]/70 text-[#f5ad18] max-[380px]:hidden sm:h-8 sm:w-8">
                 <Phone className="h-3.5 w-3.5" aria-hidden="true" />
