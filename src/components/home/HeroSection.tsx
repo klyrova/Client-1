@@ -6,7 +6,7 @@ export function HeroSection() {
   return (
     <section
       className="ap-hero-shell relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#eaf4ff] bg-cover bg-[position:72%_center] py-12 md:min-h-[500px] md:bg-center md:py-16 lg:min-h-[540px] lg:py-20"
-      style={{ backgroundImage: "url('/assets/frontimage.png')" }}
+      style={{ backgroundImage: "url('/assets/frontimage.webp')" }}
     >
       <div
         aria-hidden="true"

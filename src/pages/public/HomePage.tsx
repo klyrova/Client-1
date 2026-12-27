@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { IntroCurtain } from '../../components/IntroCurtain';
 import { CollegeLogoMarquee } from '../../components/home/CollegeLogoMarquee';
 import { CounsellorsSection } from '../../components/home/CounsellorsSection';
-import { FeaturedCitiesSection } from '../../components/home/FeaturedCitiesSection';
+import { FeaturedStatesSection } from '../../components/home/FeaturedStatesSection';
 import { HeroSection } from '../../components/home/HeroSection';
 import { HowItWorksSection } from '../../components/home/HowItWorksSection';
+import { StatsSection } from '../../components/home/StatsSection';
 import { TopCollegesSection } from '../../components/home/TopCollegesSection';
 import { fetchHomePageData, type HomePageData } from '../../lib/homeData';
 
@@ -16,7 +17,7 @@ const INITIAL_DATA: HomePageData = {
   collegesById: {},
   collegesBySlug: {},
   coursesByCollegeId: {},
-  cities: [],
+  states: [],
   counsellors: [],
   stripColleges: [],
   errors: [],
@@ -51,6 +52,7 @@ export function HomePage() {
       <IntroCurtain />
 
       <HeroSection />
+      <StatsSection />
 
       {data.errors.length > 0 && (
         <div className="mx-auto mb-2 w-full max-w-6xl px-4 sm:px-6">
@@ -73,8 +75,8 @@ export function HomePage() {
         configured={data.configured}
       />
 
-      <FeaturedCitiesSection
-        cities={data.cities}
+      <FeaturedStatesSection
+        states={data.states}
         isLoading={isLoading}
         configured={data.configured}
       />

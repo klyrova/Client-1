@@ -406,6 +406,8 @@ export interface AdminStateRecord {
   id: string;
   name: string;
   slug: string;
+  isFeatured: boolean;
+  sortOrder: number;
   usageCount: number;
 }
 
@@ -492,11 +494,13 @@ export async function fetchAdminContentData(): Promise<{
         id,
         name,
         slug: asString(r.slug),
+        isFeatured: r.is_featured === true,
+        sortOrder: Number(r.sort_order) || 0,
         usageCount: stateUsage[id] ?? 0,
       };
     })
     .filter((s) => s.id && s.name)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
 
   const cities: AdminCityRecord[] = cityRows
     .map((r) => {
@@ -572,11 +576,15 @@ export async function saveStateRecord(input: {
   id?: string;
   name: string;
   slug: string;
+  isFeatured: boolean;
+  sortOrder: number;
 }): Promise<{ error: string | null }> {
   if (!supabase) return { error: 'Supabase is not configured.' };
   const payload = {
     name: input.name.trim(),
     slug: slugify(input.slug || input.name),
+    is_featured: input.isFeatured,
+    sort_order: input.sortOrder,
   };
   const { error } = input.id
     ? await supabase.from('states').update(payload).eq('id', input.id)

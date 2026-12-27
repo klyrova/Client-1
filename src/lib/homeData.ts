@@ -20,15 +20,23 @@ export interface TopCollegeRow {
   name: string;
   slug: string;
   city: string;
+  state: string;
+  logoUrl: string | null;
+  accreditation: string;
+  establishedYear: string;
+  annualFee: string;
+  medianPackage: string;
+  entranceExams: string;
   courses: string;
+  courseNames: string[];
+  courseCount: number;
 }
 
-export interface FeaturedCityItem {
+export interface FeaturedStateItem {
   id: string;
   name: string;
   slug: string;
-  collegeCount: number | null;
-  imageUrl: string | null;
+  collegeCount: number;
 }
 
 export interface CounsellorItem {
@@ -55,7 +63,7 @@ export interface HomePageData {
   collegesById: Record<string, GenericRow>;
   collegesBySlug: Record<string, GenericRow>;
   coursesByCollegeId: Record<string, string[]>;
-  cities: FeaturedCityItem[];
+  states: FeaturedStateItem[];
   counsellors: CounsellorItem[];
   stripColleges: StripCollegeItem[];
   errors: string[];
@@ -74,6 +82,31 @@ function asNumber(value: unknown): number | null {
     if (Number.isFinite(parsed)) return parsed;
   }
   return null;
+}
+
+function asDisplayText(value: unknown): string {
+  if (Array.isArray(value)) {
+    return value.map(asString).filter(Boolean).join(', ');
+  }
+  return asString(value);
+}
+
+function asDisplayAmount(value: unknown): string {
+  const text = asDisplayText(value);
+  if (!text) return '';
+
+  const numericText = text.replace(/,/g, '').trim();
+  if (/^\d+(?:\.\d+)?$/.test(numericText)) {
+    const amount = Number(numericText);
+    if (Number.isFinite(amount)) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      }).format(amount);
+    }
+  }
+  return text;
 }
 
 function isRowActive(row: GenericRow): boolean {
@@ -150,13 +183,26 @@ export function buildTopTenForStream(
         asString(college.slug ?? row.college_slug ?? row.slug) || resolvedId;
       const city =
         asString(college.city_name ?? college.city ?? row.city_name ?? row.city) || '—';
-
+      const state = asString(
+        college.state_name ?? college.state ?? row.state_name ?? row.state,
+      );
       const courseList = resolvedId ? coursesByCollegeId[resolvedId] ?? [] : [];
       const fallbackCourse = asString(row.courses_summary ?? row.courses);
       const courses =
         courseList.length > 0
           ? courseList.slice(0, 3).join(', ')
           : fallbackCourse || '—';
+      const courseNames =
+        courseList.length > 0
+          ? courseList.slice(0, 3)
+          : fallbackCourse
+            ? [fallbackCourse]
+            : [];
+      const established = college.established_year ?? college.est_year ?? college.founded_year;
+      const establishedYear =
+        established !== null && established !== undefined && String(established).trim()
+          ? String(established).trim()
+          : '';
 
       return {
         rank: pickOrder,
@@ -164,7 +210,35 @@ export function buildTopTenForStream(
         name,
         slug,
         city,
+        state,
+        logoUrl: resolveBucketImageUrl(
+          STORAGE_BUCKETS.collegeMedia,
+          college.logo_path ?? college.logo_url ?? college.logo,
+        ),
+        accreditation: asString(
+          college.accreditation ?? college.naac_grade ?? college.badge_text,
+        ),
+        establishedYear,
+        annualFee: asDisplayAmount(
+          college.annual_fee ??
+            college.annual_fees ??
+            college.annual_fee_text ??
+            college.fee_range,
+        ),
+        medianPackage: asDisplayAmount(
+          college.median_package ??
+            college.placement_median ??
+            college.median_salary,
+        ),
+        entranceExams: asDisplayText(
+          college.entrance_exams ??
+            college.entrance_exam ??
+            college.accepted_exams ??
+            college.exam,
+        ),
         courses,
+        courseNames,
+        courseCount: courseList.length || courseNames.length,
       };
     })
     .filter((item): item is TopCollegeRow => item !== null)
@@ -191,7 +265,7 @@ export async function fetchHomePageData(): Promise<HomePageData> {
       collegesById: {},
       collegesBySlug: {},
       coursesByCollegeId: {},
-      cities: [],
+      states: [],
       counsellors: [],
       stripColleges: [],
       errors: [],
@@ -217,7 +291,7 @@ export async function fetchHomePageData(): Promise<HomePageData> {
       .order('our_pick_order', { ascending: true }),
     supabase.from('public_colleges').select('*'),
     supabase.from('public_college_courses').select('*'),
-    supabase.from('cities').select('*').eq('is_featured', true),
+    supabase.from('cities').select('id, state_id'),
     supabase.from('states').select('*'),
     supabase.from('counsellors').select('*'),
   ]);
@@ -285,25 +359,46 @@ export async function fetchHomePageData(): Promise<HomePageData> {
     }
   }
 
-  const cities: FeaturedCityItem[] = ((citiesRes.data ?? []) as GenericRow[])
+  const cityStateById: Record<string, string> = {};
+  for (const row of (citiesRes.data ?? []) as GenericRow[]) {
+    const cityId = asString(row.id);
+    const stateId = asString(row.state_id);
+    if (cityId && stateId) cityStateById[cityId] = stateId;
+  }
+
+  const collegeCountByStateId: Record<string, number> = {};
+  for (const college of allColleges) {
+    const collegeId = asString(college.id);
+    const stateId =
+      asString(college.state_id) ||
+      cityStateById[asString(college.city_id)] ||
+      '';
+    if (collegeId && stateId) {
+      collegeCountByStateId[stateId] =
+        (collegeCountByStateId[stateId] ?? 0) + 1;
+    }
+  }
+
+  const states: FeaturedStateItem[] = ((statesRes.data ?? []) as GenericRow[])
+    .filter((row) => row.is_featured === true)
     .sort((a, b) => {
       const orderDiff = orderValue(a) - orderValue(b);
       if (orderDiff !== 0) return orderDiff;
       return asString(a.name).localeCompare(asString(b.name));
     })
     .map((row) => {
-      const name = asString(row.name ?? row.city_name);
+      const name = asString(row.name ?? row.state_name);
       if (!name) return null;
       const id = asString(row.id) || name;
       const slug = asString(row.slug) || name.toLowerCase().replace(/\s+/g, '-');
-      const count = asNumber(row.college_count ?? row.colleges_count);
-      const imageUrl = resolveBucketImageUrl(
-        STORAGE_BUCKETS.cityImages,
-        row.image_url ?? row.image_path ?? row.photo_url ?? row.image,
-      );
-      return { id, name, slug, collegeCount: count, imageUrl };
+      return {
+        id,
+        name,
+        slug,
+        collegeCount: collegeCountByStateId[id] ?? 0,
+      };
     })
-    .filter((item): item is FeaturedCityItem => item !== null);
+    .filter((item): item is FeaturedStateItem => item !== null);
 
   const counsellors: CounsellorItem[] = ((counsellorsRes.data ?? []) as GenericRow[])
     .filter((row) => isRowActive(row))
@@ -353,7 +448,7 @@ export async function fetchHomePageData(): Promise<HomePageData> {
     collegesById,
     collegesBySlug,
     coursesByCollegeId,
-    cities,
+    states,
     counsellors,
     stripColleges,
     errors,

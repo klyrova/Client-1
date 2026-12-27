@@ -47,6 +47,8 @@ export function AdminContentPage() {
   const [editingStateId, setEditingStateId] = useState<string | null>(null);
   const [stateName, setStateName] = useState('');
   const [stateSlug, setStateSlug] = useState('');
+  const [stateSortOrder, setStateSortOrder] = useState('0');
+  const [stateFeatured, setStateFeatured] = useState(false);
 
   // City form
   const [editingCityId, setEditingCityId] = useState<string | null>(null);
@@ -117,6 +119,8 @@ export function AdminContentPage() {
       id: editingStateId ?? undefined,
       name: stateName,
       slug: stateSlug || slugify(stateName),
+      isFeatured: stateFeatured,
+      sortOrder: Number(stateSortOrder) || 0,
     });
     setSaving(false);
     if (res.error) {
@@ -130,6 +134,30 @@ export function AdminContentPage() {
     setEditingStateId(null);
     setStateName('');
     setStateSlug('');
+    setStateSortOrder('0');
+    setStateFeatured(false);
+    await loadData();
+  };
+
+  const handleToggleFeaturedState = async (state: AdminStateRecord) => {
+    setBanner(null);
+    setSaving(true);
+    const res = await saveStateRecord({
+      id: state.id,
+      name: state.name,
+      slug: state.slug,
+      isFeatured: !state.isFeatured,
+      sortOrder: state.sortOrder,
+    });
+    setSaving(false);
+    if (res.error) {
+      setBanner({ type: 'error', message: res.error });
+      return;
+    }
+    setBanner({
+      type: 'success',
+      message: `${state.name} ${state.isFeatured ? 'removed from' : 'featured on'} the homepage.`,
+    });
     await loadData();
   };
 
@@ -475,6 +503,29 @@ export function AdminContentPage() {
                   className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
                 />
               </div>
+              <div>
+                <label htmlFor="st-order" className="block text-xs font-semibold text-ink">
+                  Homepage display order
+                </label>
+                <input
+                  id="st-order"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={stateSortOrder}
+                  onChange={(e) => setStateSortOrder(e.target.value)}
+                  className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-navy focus:outline-none"
+                />
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink">
+                <input
+                  type="checkbox"
+                  checked={stateFeatured}
+                  onChange={(e) => setStateFeatured(e.target.checked)}
+                  className="h-4 w-4 rounded border-line accent-navy"
+                />
+                <span>Featured on homepage</span>
+              </label>
               <div className="flex items-center gap-2">
                 <button
                   type="submit"
@@ -490,6 +541,8 @@ export function AdminContentPage() {
                       setEditingStateId(null);
                       setStateName('');
                       setStateSlug('');
+                      setStateSortOrder('0');
+                      setStateFeatured(false);
                     }}
                     className="rounded-lg border border-line px-3 py-2 text-xs font-semibold text-ink"
                   >
@@ -515,16 +568,31 @@ export function AdminContentPage() {
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-ink">{st.name}</p>
                         <p className="text-xs text-ink-muted tabular-nums">
+                          Order {st.sortOrder} ·{' '}
                           {st.usageCount > 0 ? `In use (${st.usageCount} refs)` : 'Unused'}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         <button
                           type="button"
+                          disabled={saving}
+                          onClick={() => void handleToggleFeaturedState(st)}
+                          className={`rounded-full border px-2.5 py-1 text-xs font-semibold disabled:opacity-60 ${
+                            st.isFeatured
+                              ? 'border-gold-border bg-gold-soft text-ink'
+                              : 'border-line bg-canvas text-ink-subtle hover:text-ink'
+                          }`}
+                        >
+                          {st.isFeatured ? 'Featured' : 'Feature'}
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => {
                             setEditingStateId(st.id);
                             setStateName(st.name);
                             setStateSlug(st.slug);
+                            setStateSortOrder(String(st.sortOrder));
+                            setStateFeatured(st.isFeatured);
                           }}
                           className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink hover:bg-canvas"
                         >

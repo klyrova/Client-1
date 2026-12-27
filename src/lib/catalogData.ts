@@ -295,8 +295,7 @@ function buildOptionMap(rows: GenericRow[]): {
 }
 
 /**
- * Loads streams, courses, and colleges offering each course from public views.
- * Strictly hides any course that has zero published colleges.
+ * Loads active streams and courses with the published colleges offering each course.
  */
 export async function fetchCoursesCatalog(): Promise<CoursesCatalogData> {
   if (!supabase) {
@@ -386,9 +385,6 @@ export async function fetchCoursesCatalog(): Promise<CoursesCatalogData> {
     const colleges = Array.from(matchedMap.values()).sort((a, b) =>
       a.name.localeCompare(b.name),
     );
-
-    // Rule: Hide courses with no published college.
-    if (colleges.length === 0) continue;
 
     if (!coursesByStreamId[resolvedStreamId]) {
       coursesByStreamId[resolvedStreamId] = [];
@@ -911,4 +907,25 @@ export async function toggleSavedCollege(
     .insert({ user_id: userId, college_id: collegeId });
   if (error) return { saved: currentlySaved, error: error.message };
   return { saved: true, error: null };
+}
+
+export async function fetchSavedCollegeIds(
+  userId: string,
+): Promise<{ ids: string[]; error: string | null }> {
+  if (!supabase) {
+    return { ids: [], error: 'Supabase is not configured.' };
+  }
+
+  const { data, error } = await supabase
+    .from('saved_colleges')
+    .select('college_id')
+    .eq('user_id', userId);
+
+  if (error) return { ids: [], error: error.message };
+  return {
+    ids: ((data ?? []) as GenericRow[])
+      .map((row) => asString(row.college_id))
+      .filter(Boolean),
+    error: null,
+  };
 }
