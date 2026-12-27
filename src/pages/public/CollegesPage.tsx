@@ -894,9 +894,34 @@ export function CollegesPage() {
 
                 return (
                   <li key={college.id}>
-                    <article className="group grid min-h-[112px] items-center px-4 py-4 transition-colors hover:bg-[#fdfdfd] sm:px-5">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#f1eff0]">
+                    <article className="group flex min-h-[112px] flex-col gap-3 px-3 py-4 transition-colors hover:bg-[#fdfdfd] md:flex-row md:items-center md:px-5">
+                      <div className="flex min-w-0 flex-1 items-start gap-3 md:items-center">
+                        <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#f1eff0] md:hidden">
+                          <FallbackImage
+                            src={college.coverUrl || college.logoUrl}
+                            alt={`${college.name} campus`}
+                            className={`h-full w-full ${college.coverUrl ? 'object-cover' : 'object-contain p-1.5'}`}
+                            fallback={
+                              college.logoUrl ? (
+                                <FallbackImage
+                                  src={college.logoUrl}
+                                  alt={`${college.name} logo`}
+                                  className="h-10 w-10 object-contain"
+                                  fallback={
+                                    <span className="font-display text-xs font-semibold text-[#171717]">
+                                      {getCollegeInitials(college.name, college.shortName)}
+                                    </span>
+                                  }
+                                />
+                              ) : (
+                                <span className="font-display text-xs font-semibold text-[#171717]">
+                                  {getCollegeInitials(college.name, college.shortName)}
+                                </span>
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="hidden size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#f1eff0] md:grid">
                           <FallbackImage
                             src={college.logoUrl}
                             alt={`${college.name} logo`}
@@ -949,38 +974,38 @@ export function CollegesPage() {
                             </p>
                           )}
                         </div>
-                        <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
-                          <button
-                            type="button"
-                            aria-label={
-                              isSaved
-                                ? `Remove ${college.name} from saved colleges`
-                                : `Save ${college.name}`
-                            }
-                            title={isSaved ? 'Remove from saved colleges' : 'Save college'}
-                            aria-pressed={isSaved}
-                            disabled={isSaving}
-                            onClick={() => void handleSave(college)}
-                            className={`grid size-8 shrink-0 place-items-center rounded-full transition-[opacity,color,background-color] disabled:opacity-60 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 focus-visible:opacity-100 ${
-                              isSaved
-                                ? 'bg-[#101c2b] text-white'
-                                : 'text-[#64748b] hover:bg-[#f1f1f3] hover:text-[#101c2b]'
-                            }`}
-                          >
-                            <Bookmark
-                              className="h-3.5 w-3.5"
-                              fill={isSaved ? 'currentColor' : 'none'}
-                              aria-hidden="true"
-                            />
-                          </button>
-                          <Link
-                            to={`/colleges/${encodeURIComponent(college.slug)}`}
-                            className="inline-flex h-[33px] min-w-[93px] items-center justify-center gap-1.5 rounded-[10px] bg-[#fdae2f] px-3 text-xs font-semibold text-[#101c2b] transition-colors hover:bg-[#f5a21d]"
-                          >
-                            View
-                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                          </Link>
-                        </div>
+                      </div>
+                      <div className="ml-auto flex w-full shrink-0 items-center justify-end gap-2 md:w-auto">
+                        <button
+                          type="button"
+                          aria-label={
+                            isSaved
+                              ? `Remove ${college.name} from saved colleges`
+                              : `Save ${college.name}`
+                          }
+                          title={isSaved ? 'Remove from saved colleges' : 'Save college'}
+                          aria-pressed={isSaved}
+                          disabled={isSaving}
+                          onClick={() => void handleSave(college)}
+                          className={`grid size-8 shrink-0 place-items-center rounded-full transition-[opacity,color,background-color] disabled:opacity-60 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 focus-visible:opacity-100 ${
+                            isSaved
+                              ? 'bg-[#101c2b] text-white'
+                              : 'text-[#64748b] hover:bg-[#f1f1f3] hover:text-[#101c2b]'
+                          }`}
+                        >
+                          <Bookmark
+                            className="h-3.5 w-3.5"
+                            fill={isSaved ? 'currentColor' : 'none'}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        <Link
+                          to={`/colleges/${encodeURIComponent(college.slug)}`}
+                          className="inline-flex h-[33px] min-w-[93px] items-center justify-center gap-1.5 rounded-[10px] bg-[#fdae2f] px-3 text-xs font-semibold text-[#101c2b] transition-colors hover:bg-[#f5a21d]"
+                        >
+                          View
+                          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        </Link>
                       </div>
                     </article>
                   </li>

@@ -43,7 +43,7 @@ export function IntroCurtain() {
     };
 
     window.addEventListener('keydown', onKeyDown);
-    const timer = window.setTimeout(dismiss, 3750);
+    const timer = window.setTimeout(dismiss, 5750);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
