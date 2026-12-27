@@ -380,7 +380,7 @@ export function FadeUp({
 }
 
 /* -------------------------------------------------------------------------- */
-/* PageTransition: Soft fade-in on route changes (zero layout shift)           */
+/* PageTransition: Keyed wrapper that remounts content when the route changes. */
 /* -------------------------------------------------------------------------- */
 
 interface PageTransitionProps {
@@ -395,7 +395,7 @@ export function PageTransition({
   className = '',
 }: PageTransitionProps) {
   return (
-    <div key={transitionKey} className={`ap-page-enter ${className}`.trim()}>
+    <div key={transitionKey} className={className}>
       {children}
     </div>
   );

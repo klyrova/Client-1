@@ -97,24 +97,6 @@
   }
 }
 
-/* Route entry: soft fade, lift, and blur without changing document flow. */
-@keyframes ap-page-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.995);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
-}
-
-.ap-page-enter {
-  animation: ap-page-enter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
 @keyframes ap-college-detail-slide-left {
   from {
     opacity: 0;
@@ -413,32 +395,11 @@ textarea {
   animation: ap-tab-panel-in var(--ap-motion-enter) var(--ap-ease-enter) both;
 }
 
-@keyframes ap-intro-hold-and-exit {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-  87% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, -100%, 0);
-    opacity: 0.96;
-  }
-}
-
-.ap-intro-curtain {
-  animation: ap-intro-hold-and-exit 5.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .ap-page-enter,
   .ap-menu-enter,
   .ap-menu-exit,
   .ap-dropdown-enter,
@@ -485,8 +446,4 @@ textarea {
     transform: none !important;
   }
 
-  .ap-intro-curtain {
-    animation: none;
-    display: none;
-  }
 }

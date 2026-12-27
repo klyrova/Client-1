@@ -4,7 +4,7 @@ interface BrandMarkProps {
   className?: string;
 }
 
-const LOGO_SRC = '/assets/aistudio/logo.png';
+const LOGO_SRC = '/assets/aistudio/logo.webp';
 
 export function BrandMark({ className = 'h-8 w-8' }: BrandMarkProps) {
   const [failed, setFailed] = useState(false);

@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, ShieldCheck, Users, X } from 'lucide-react';
 import { BrandMark } from '../BrandMark';
 import { PageTransition } from '../motion/MotionPrimitives';
+import { RouteLoadingFallback } from '../RouteLoadingFallback';
 
 function getPanelCopy(pathname: string) {
   if (pathname.startsWith('/signup')) {
@@ -189,9 +190,11 @@ export function AuthLayout() {
 
           {/* Right form panel */}
           <div className="min-w-0 p-5 md:col-span-7 md:p-9">
-            <PageTransition transitionKey={pathname}>
-              <Outlet />
-            </PageTransition>
+            <Suspense fallback={<RouteLoadingFallback />}>
+              <PageTransition transitionKey={pathname}>
+                <Outlet />
+              </PageTransition>
+            </Suspense>
           </div>
         </div>
       </main>

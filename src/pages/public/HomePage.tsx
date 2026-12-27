@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { IntroCurtain } from '../../components/IntroCurtain';
 import { CollegeLogoMarquee } from '../../components/home/CollegeLogoMarquee';
 import { CounsellorsSection } from '../../components/home/CounsellorsSection';
 import { FeaturedStatesSection } from '../../components/home/FeaturedStatesSection';
@@ -49,8 +48,6 @@ export function HomePage() {
 
   return (
     <>
-      <IntroCurtain />
-
       <HeroSection />
       <StatsSection />
 

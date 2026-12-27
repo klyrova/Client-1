@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ChevronDown, Database, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -8,6 +8,7 @@ import ProfileDropdown from '../kokonutui/profile-dropdown';
 import { SupabaseConnectModal } from '../SupabaseConnectModal';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { PageTransition, Presence } from '../motion/MotionPrimitives';
+import { RouteLoadingFallback } from '../RouteLoadingFallback';
 
 export function PublicLayout() {
   const { user, fullName, isAdmin, signOut } = useAuth();
@@ -316,12 +317,14 @@ export function PublicLayout() {
       </div>
 
       <main className="min-w-0 flex-1">
-        <PageTransition
-          transitionKey={pathname}
-          className={pathname.startsWith('/colleges/') ? 'ap-college-detail-enter' : ''}
-        >
-          <Outlet />
-        </PageTransition>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <PageTransition
+            transitionKey={pathname}
+            className={pathname.startsWith('/colleges/') ? 'ap-college-detail-enter' : ''}
+          >
+            <Outlet />
+          </PageTransition>
+        </Suspense>
       </main>
 
       {/* Dark navy footer */}

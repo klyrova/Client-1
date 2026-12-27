@@ -34,8 +34,8 @@ self.addEventListener('push', (event) => {
 
       await self.registration.showNotification(title, {
         body,
-        icon: '/assets/aistudio/logo.png',
-        badge: '/assets/aistudio/logo.png',
+        icon: '/assets/aistudio/logo.webp',
+        badge: '/assets/aistudio/logo.webp',
         tag: typeof payload.tag === 'string' ? payload.tag : 'arthaprakriya-admin',
         data: { url: '/admin/overview' },
       });
