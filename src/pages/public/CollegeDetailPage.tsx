@@ -9,7 +9,6 @@ import {
   Building2,
   Globe,
   Headphones,
-  Image as ImageIcon,
   Lock,
   Map as MapIcon,
   MapPin,
@@ -17,16 +16,17 @@ import {
   ShieldCheck,
   TrainFront,
   Trophy,
-  X,
 } from 'lucide-react';
 import { FallbackImage } from '../../components/FallbackImage';
+import LightboxGrid, {
+  type LightboxImage,
+} from '../../components/kokonutui/lightbox-grid';
 import { useAuth } from '../../context/AuthContext';
 import {
   fetchCollegeDetail,
   getCollegeInitials,
   toggleSavedCollege,
   type CollegeDetailData,
-  type CollegeImageItem,
 } from '../../lib/catalogData';
 import { sanitizeTelHref } from '../../lib/media';
 
@@ -48,7 +48,6 @@ export function CollegeDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
-  const [lightboxImage, setLightboxImage] = useState<CollegeImageItem | null>(null);
 
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
 
@@ -129,6 +128,20 @@ export function CollegeDetailPage() {
     summary.institutionType,
     summary.establishedYear ? `Est. ${summary.establishedYear}` : '',
   ].filter(Boolean);
+  const galleryImages: LightboxImage[] =
+    privateDetails?.gallery.flatMap((image) =>
+      image.url
+        ? [
+            {
+              src: image.url,
+              alt: image.caption || `${summary.name} campus photo`,
+              width: 1600,
+              height: 1200,
+              caption: image.caption || undefined,
+            },
+          ]
+        : [],
+    ) ?? [];
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-6 md:py-8 lg:py-10">
@@ -572,38 +585,16 @@ export function CollegeDetailPage() {
             {/* Gallery (signed URLs for college-private images) */}
             <section>
               <h2 className="font-display text-xl font-bold text-ink">Gallery</h2>
-              {privateDetails.gallery.length === 0 ? (
+              {galleryImages.length === 0 ? (
                 <div className="mt-4 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
                   No gallery images uploaded yet.
                 </div>
               ) : (
-                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-                  {privateDetails.gallery.map((img) => (
-                    <button
-                      key={img.id}
-                      type="button"
-                      onClick={() => setLightboxImage(img)}
-                      className="ap-card-hover group overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-xs transition-transform duration-200 hover:-translate-y-0.5"
-                    >
-                      <div className="aspect-[4/3] w-full overflow-hidden bg-canvas">
-                        <FallbackImage
-                          src={img.url}
-                          alt={img.caption || `${summary.name} campus photo`}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          fallback={
-                            <div className="flex h-full w-full items-center justify-center bg-canvas text-ink-subtle">
-                              <ImageIcon className="h-8 w-8" aria-hidden="true" />
-                            </div>
-                          }
-                        />
-                      </div>
-                      {img.caption && (
-                        <p className="px-4 py-3 text-xs font-medium text-ink-muted">
-                          {img.caption}
-                        </p>
-                      )}
-                    </button>
-                  ))}
+                <div className="mt-4">
+                  <LightboxGrid
+                    className="max-w-none"
+                    images={galleryImages}
+                  />
                 </div>
               )}
             </section>
@@ -611,39 +602,6 @@ export function CollegeDetailPage() {
         )
       )}
 
-      {/* Lightbox modal */}
-      {lightboxImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Gallery preview"
-          onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/85 p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="ap-modal-enter relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-surface shadow-lg"
-          >
-            <button
-              type="button"
-              aria-label="Close gallery preview"
-              onClick={() => setLightboxImage(null)}
-              className="absolute right-3 top-3 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-navy/80 text-white hover:bg-navy md:min-h-0 md:min-w-0 md:p-2"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <img
-              src={lightboxImage.url ?? ''}
-              alt={lightboxImage.caption || summary.name}
-              referrerPolicy="no-referrer"
-              className="max-h-[75dvh] w-full bg-navy-deep object-contain"
-            />
-            {lightboxImage.caption && (
-              <p className="px-5 py-3 text-sm text-ink">{lightboxImage.caption}</p>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
