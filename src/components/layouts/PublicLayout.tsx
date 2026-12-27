@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Database, Menu, X } from 'lucide-react';
+import { ChevronDown, Database, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { AnnouncementMarquee } from '../AnnouncementMarquee';
 import { BrandMark } from '../BrandMark';
@@ -9,41 +9,18 @@ import { SupabaseConnectModal } from '../SupabaseConnectModal';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { PageTransition, Presence } from '../motion/MotionPrimitives';
 
-const baseNavItems = [
-  { label: 'Home', to: '/', end: true },
-  { label: 'Courses', to: '/courses', end: false },
-  { label: 'Colleges', to: '/colleges', end: false },
-];
-
-const studentNavItems = [
-  { label: 'Saved', to: '/saved', end: false },
-  { label: 'Compare', to: '/compare', end: false },
-  { label: 'Counselling', to: '/counselling', end: false },
-];
-
 export function PublicLayout() {
   const { user, fullName, isAdmin, signOut } = useAuth();
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileCollegesOpen, setMobileCollegesOpen] = useState(false);
   const [supabaseModalOpen, setSupabaseModalOpen] = useState(false);
 
-  const navItems = user ? [...baseNavItems, ...studentNavItems] : baseNavItems;
   const currentYear = new Date().getFullYear();
-
-  const desktopNavItems = [
-    { label: 'Home', to: '/', active: pathname === '/' && !hash },
-    { label: 'Colleges', to: '/colleges', active: pathname.startsWith('/colleges') },
-    { label: 'Cities', to: '/#choose-city', active: pathname === '/' && hash === '#choose-city' },
-    { label: 'Courses', to: '/courses', active: pathname === '/courses' },
-    { label: 'Advisors', to: '/#counsellors', active: pathname === '/' && hash === '#counsellors' },
-    ...(user
-      ? [
-          { label: 'Saved', to: '/saved', active: pathname === '/saved' },
-          { label: 'Compare', to: '/compare', active: pathname === '/compare' },
-          { label: 'Counselling', to: '/counselling', active: pathname === '/counselling' },
-        ]
-      : []),
-  ];
+  const collegesNavActive =
+    pathname.startsWith('/colleges') ||
+    pathname === '/saved' ||
+    pathname === '/compare';
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive
@@ -71,21 +48,81 @@ export function PublicLayout() {
 
           <nav
             aria-label="Main navigation"
-            className="hidden items-center rounded-full border border-[#cbcdd2] bg-white p-1 shadow-[0_2px_12px_rgba(20,24,32,0.05)] md:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-[#cbcdd2] bg-white p-1 shadow-[0_2px_12px_rgba(20,24,32,0.05)] md:flex"
           >
-            {desktopNavItems.map((item) => (
+            <Link
+              to="/"
+              className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
+                pathname === '/' && !hash
+                  ? 'bg-[#111827] text-white shadow-sm'
+                  : 'text-[#5f6269] hover:bg-[#f1f2f4] hover:text-[#111827]'
+              }`}
+            >
+              Home
+            </Link>
+            <div className="group relative">
               <Link
-                key={item.to}
-                to={item.to}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
-                  item.active
+                to="/colleges"
+                aria-haspopup={user ? 'true' : undefined}
+                className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
+                  collegesNavActive
                     ? 'bg-[#111827] text-white shadow-sm'
                     : 'text-[#5f6269] hover:bg-[#f1f2f4] hover:text-[#111827]'
                 }`}
               >
-                {item.label}
+                Colleges
+                {user && <ChevronDown className="h-3 w-3" aria-hidden="true" />}
               </Link>
-            ))}
+              {user && (
+                <div className="invisible absolute left-1/2 top-full z-50 w-40 -translate-x-1/2 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-xl border border-[#e4e3df] bg-white p-1.5 shadow-[0_10px_28px_rgba(20,24,32,0.14)]">
+                    {[
+                      { label: 'All colleges', to: '/colleges' },
+                      { label: 'Saved colleges', to: '/saved' },
+                      { label: 'Compare colleges', to: '/compare' },
+                    ].map((item) => {
+                      const isActive =
+                        item.to === '/colleges'
+                          ? pathname.startsWith('/colleges')
+                          : pathname === item.to;
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                            isActive
+                              ? 'bg-[#111827] text-white'
+                              : 'text-[#454850] hover:bg-[#f1f2f4] hover:text-[#111827]'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+            <Link
+              to="/courses"
+              className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
+                pathname === '/courses'
+                  ? 'bg-[#111827] text-white shadow-sm'
+                  : 'text-[#5f6269] hover:bg-[#f1f2f4] hover:text-[#111827]'
+              }`}
+            >
+              Courses
+            </Link>
+            <Link
+              to="/counselling"
+              className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
+                pathname === '/counselling'
+                  ? 'bg-[#111827] text-white shadow-sm'
+                  : 'text-[#5f6269] hover:bg-[#f1f2f4] hover:text-[#111827]'
+              }`}
+            >
+              Request Counselling
+            </Link>
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-2.5">
@@ -168,17 +205,76 @@ export function PublicLayout() {
               }`}
             >
               <div className="flex flex-col gap-0.5">
-                {navItems.map((item) => (
+                <NavLink
+                  to="/"
+                  end
+                  className={mobileLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Home
+                </NavLink>
+                {user ? (
+                  <div>
+                    <button
+                      type="button"
+                      aria-expanded={mobileCollegesOpen}
+                      onClick={() => setMobileCollegesOpen((open) => !open)}
+                      className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors ${
+                        collegesNavActive
+                          ? 'bg-[#111827] font-semibold text-white'
+                          : 'text-[#34363b] hover:bg-[#efefec]'
+                      }`}
+                    >
+                      Colleges
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${
+                          mobileCollegesOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {mobileCollegesOpen && (
+                      <div className="ml-3 flex flex-col gap-0.5 border-l border-[#d9d8d2] py-1 pl-2">
+                        {[
+                          { label: 'All colleges', to: '/colleges' },
+                          { label: 'Saved colleges', to: '/saved' },
+                          { label: 'Compare colleges', to: '/compare' },
+                        ].map((item) => (
+                          <NavLink
+                            key={item.to}
+                            to={item.to}
+                            className={mobileLinkClass}
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            {item.label}
+                          </NavLink>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
                   <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    className={(props) => `${mobileLinkClass(props)} text-[#34363b]`}
+                    to="/colleges"
+                    className={mobileLinkClass}
                     onClick={() => setMenuOpen(false)}
                   >
-                    {item.label}
+                    Colleges
                   </NavLink>
-                ))}
+                )}
+                <NavLink
+                  to="/courses"
+                  className={mobileLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Courses
+                </NavLink>
+                <NavLink
+                  to="/counselling"
+                  className={mobileLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Request Counselling
+                </NavLink>
                 <div className="mt-2 flex flex-col gap-2 border-t border-[#e8e6df] pt-3">
                   {isAdmin && (
                     <Link
