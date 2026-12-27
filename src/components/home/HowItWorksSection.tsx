@@ -36,38 +36,38 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-28 bg-[#070d21] py-12 text-white md:py-14"
+      className="scroll-mt-28 bg-gradient-to-br from-[#101c2b] via-[#111f30] to-[#070d21] py-14 text-white md:py-20"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 md:px-6">
+      <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <SlideLeft delayIndex={0}>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-white md:text-[28px]">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-white">
             How it works
           </h2>
-          <p className="mt-1.5 text-sm text-white/70">
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-white/70">
             Four calm, structured steps from discovering options to confirming your seat.
           </p>
         </SlideLeft>
 
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ number, title, description, Icon }, idx) => (
             <FadeUp
               key={number}
               delayIndex={idx}
-              className="ap-card-hover flex min-h-[150px] items-start gap-3.5 rounded-2xl border border-white/10 bg-[#f8f6ef] p-4 text-[#111827] shadow-[0_8px_24px_rgba(0,0,0,0.16)] md:p-5"
+              className="ap-card-hover flex min-h-[180px] items-start gap-4 rounded-2xl border border-white/20 bg-white/[0.08] p-5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.18)] backdrop-blur-xl md:p-6"
             >
               <div className="shrink-0">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white font-display text-xs font-bold text-[#111827] shadow-sm tabular-nums">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold font-display text-sm font-bold text-navy shadow-sm tabular-nums">
                   {number}
                 </span>
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-[15px] font-bold text-[#111827]">
+                  <h3 className="font-display text-base font-bold text-white">
                     {title}
                   </h3>
-                  <Icon className="h-5 w-5 shrink-0 text-[#111827]" aria-hidden="true" />
+                  <Icon className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#4b5563]">
+                <p className="mt-3 text-sm leading-relaxed text-white/70">
                   {description}
                 </p>
               </div>

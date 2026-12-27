@@ -52,10 +52,10 @@ export function CollegeLogoMarquee({
   return (
     <section
       aria-label="Featured college logos"
-      className="w-full border-t border-line bg-white px-0 pb-10 pt-7 md:pb-12 md:pt-8"
+      className="w-full border-t border-line bg-white/80 px-0 pb-12 pt-9 md:pb-16 md:pt-10"
     >
-      <Reveal as="div" delayIndex={0} className="mx-auto w-full max-w-6xl">
-        <p className="text-center text-[11px] font-semibold tracking-widest text-ink-subtle uppercase">
+      <Reveal as="div" delayIndex={0} className="mx-auto w-full max-w-7xl">
+        <p className="text-center text-xs font-semibold tracking-[0.16em] text-ink-subtle uppercase">
           Guidance across India&apos;s premier universities &amp; institutes
         </p>
 
@@ -68,7 +68,7 @@ export function CollegeLogoMarquee({
           onPointerUp={() => setIsTouchPaused(false)}
           onPointerCancel={() => setIsTouchPaused(false)}
           onPointerLeave={() => setIsTouchPaused(false)}
-          className="ap-marquee-group mt-5 overflow-hidden py-3 md:mt-6 md:py-4"
+          className="ap-marquee-group mt-6 overflow-hidden py-3 md:mt-8 md:py-4"
         >
           {isLoading ? (
             <div className="flex items-center justify-center gap-4 px-4">

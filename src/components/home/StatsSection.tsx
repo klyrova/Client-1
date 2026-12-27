@@ -95,9 +95,9 @@ export function StatsSection() {
     <section
       ref={sectionRef}
       aria-label="Arthaprakriya at a glance"
-      className="w-full bg-[#101c2b] text-center"
+      className="w-full bg-gradient-to-r from-[#09131f] via-[#101c2b] to-[#13263a] text-center"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-7 px-4 py-8 sm:px-6 md:gap-y-9 md:py-10 lg:grid-cols-4 lg:gap-y-0 lg:py-11">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-7 px-4 py-9 sm:px-6 md:gap-y-9 md:py-11 lg:grid-cols-4 lg:gap-y-0 lg:py-12">
         {STATISTICS.map((statistic, index) => (
           <div
             key={statistic.heading}
@@ -106,7 +106,7 @@ export function StatsSection() {
             } ${index < 3 ? 'lg:border-r lg:border-white/20' : ''}`}
           >
             <p
-              className="font-display text-[30px] leading-none font-medium tabular-nums text-[#F5AD18] sm:text-[34px] md:text-[36px]"
+              className="font-display text-4xl leading-none font-semibold tracking-tight tabular-nums text-[#F5AD18] sm:text-[42px]"
               aria-label={`${statistic.value}${statistic.suffix}`}
             >
               {counts[index].toLocaleString('en-IN')}
@@ -115,7 +115,7 @@ export function StatsSection() {
             <h2 className="mt-3 text-sm font-semibold text-white sm:text-base">
               {statistic.heading}
             </h2>
-            <p className="mt-1 text-[11px] text-white/65 sm:text-xs">
+            <p className="mt-1 text-xs text-white/65">
               {statistic.description}
             </p>
           </div>

@@ -15,43 +15,43 @@ export function CounsellorsSection({ counsellors, isLoading, configured }: Couns
   return (
     <section
       id="counsellors"
-      className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 md:px-6 md:py-12 lg:py-16"
+      className="mx-auto w-full max-w-7xl scroll-mt-28 px-5 py-14 md:px-8 md:py-20"
     >
       <SlideLeft delayIndex={0}>
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-[28px]">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
             Personal support
           </h2>
-          <p className="mt-1.5 text-sm text-ink-muted">
+          <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-muted">
             Speak directly with our senior advisors who guide students and parents across India.
           </p>
         </div>
       </SlideLeft>
 
       {isLoading ? (
-        <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, idx) => (
-            <div key={idx} className="ap-skeleton h-32 rounded-2xl" />
+            <div key={idx} className="ap-skeleton h-40 rounded-2xl" />
           ))}
         </div>
       ) : counsellors.length === 0 ? (
-        <FadeUp delayIndex={1} className="mt-6 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
+        <FadeUp delayIndex={1} className="mt-8 rounded-2xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
           {!configured
             ? 'Connect your Supabase project to load active counsellors.'
             : 'No active counsellors are listed right now.'}
         </FadeUp>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {counsellors.map((counsellor, idx) => {
             const telHref = counsellor.workPhone ? sanitizeTelHref(counsellor.workPhone) : null;
             return (
               <FadeUp
                 key={counsellor.id}
                 delayIndex={idx}
-                className="ap-card-hover rounded-2xl border border-line bg-surface p-4 shadow-xs"
+                className="ap-card-hover rounded-2xl border border-line bg-white/90 p-5 shadow-[0_12px_32px_rgba(13,27,42,0.06)]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-canvas">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-white bg-canvas shadow-md">
                     <FallbackImage
                       src={counsellor.photoUrl}
                       alt={counsellor.name}
@@ -64,26 +64,26 @@ export function CounsellorsSection({ counsellors, isLoading, configured }: Couns
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="truncate font-display text-sm font-bold text-ink md:text-base">
+                    <h3 className="truncate font-display text-base font-bold text-ink">
                       {counsellor.name}
                     </h3>
-                    <p className="mt-0.5 text-[11px] text-ink-muted md:text-xs">
+                    <p className="mt-1 text-xs text-ink-muted">
                       {counsellor.designation || 'Senior Advisor'}
                     </p>
                   </div>
                 </div>
                 {counsellor.workPhone && (
-                  <p className="mt-3 flex items-center gap-1.5 border-t border-line-subtle pt-3 text-xs text-ink-muted tabular-nums">
+                  <p className="mt-4 flex items-center gap-2 border-t border-line-subtle pt-4 text-sm text-ink-muted tabular-nums">
                     <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {counsellor.workPhone}
                   </p>
                 )}
                 {telHref ? (
-                  <a href={telHref} className="ap-btn mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-ink">
+                  <a href={telHref} className="ap-btn mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy">
                     Book a call <span aria-hidden="true">→</span>
                   </a>
                 ) : (
-                  <Link to="/counselling" className="ap-btn mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-ink">
+                  <Link to="/counselling" className="ap-btn mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy">
                     Book a call <span aria-hidden="true">→</span>
                   </Link>
                 )}
