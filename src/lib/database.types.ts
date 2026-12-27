@@ -93,6 +93,12 @@ export interface Database {
         };
         Returns: undefined;
       };
+      admin_delete_counselling_requests: {
+        Args: {
+          target_id?: string | null;
+        };
+        Returns: number;
+      };
     };
     Enums: {
       [_ in never]: never;

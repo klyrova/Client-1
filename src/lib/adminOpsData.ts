@@ -372,13 +372,11 @@ export async function updateAdminRequest(
 
 export async function deleteAdminRequest(id: string): Promise<{ error: string | null }> {
   if (!supabase) return { error: 'Supabase is not configured.' };
-  const { data, error } = await supabase
-    .from('counselling_requests')
-    .delete()
-    .eq('id', id)
-    .select('id');
+  const { data, error } = await supabase.rpc('admin_delete_counselling_requests', {
+    target_id: id,
+  });
   if (error) return { error: error.message };
-  if (!data?.length) return { error: 'Request was not found or could not be deleted.' };
+  if (data === 0) return { error: 'Request was not found or could not be deleted.' };
   return { error: null };
 }
 
@@ -389,17 +387,11 @@ export async function deleteAllAdminRequests(): Promise<{
   if (!supabase) {
     return { deletedCount: 0, error: 'Supabase is not configured.' };
   }
-  const { data, error, count } = await supabase
-    .from('counselling_requests')
-    .delete({ count: 'exact' })
-    .not('id', 'is', 'null')
-    .select('id');
+  const { data, error } = await supabase.rpc('admin_delete_counselling_requests', {
+    target_id: null,
+  });
   if (error) return { deletedCount: 0, error: error.message };
-  const deletedCount = count ?? data?.length ?? 0;
-  if (!deletedCount) {
-    return { deletedCount: 0, error: 'No counselling requests were deleted.' };
-  }
-  return { deletedCount, error: null };
+  return { deletedCount: data ?? 0, error: null };
 }
 
 /* -------------------------------------------------------------------------- */

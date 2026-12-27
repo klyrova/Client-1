@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FileSpreadsheet, Trash2 } from 'lucide-react';
+import { strToU8, zipSync } from 'fflate';
 import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
 import { StatusBanner } from '../../components/admin/StatusBanner';
 import {
@@ -71,8 +72,7 @@ function excelDateSerial(raw: string): number | null {
   return localTimestamp / 86_400_000 + 25_569;
 }
 
-async function createRequestsWorkbook(requests: AdminRequestRecord[]): Promise<Uint8Array> {
-  const { strToU8, zipSync } = await import('fflate');
+function createRequestsWorkbook(requests: AdminRequestRecord[]): Uint8Array {
   const rows: (string | number | null)[][] = [
     REQUEST_EXPORT_HEADERS,
     ...requests.map((request) => [
