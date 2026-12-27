@@ -15,7 +15,8 @@ begin
   end if;
 
   if target_id is null then
-    delete from public.counselling_requests;
+    delete from public.counselling_requests
+    where true;
   else
     delete from public.counselling_requests
     where id::text = target_id;
