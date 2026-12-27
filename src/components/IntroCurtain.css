@@ -1,0 +1,187 @@
+:root {
+  --intro-ivory: #f6f6f1;
+  --intro-forest: #1d3a2e;
+  --intro-gold: #b08d45;
+  --intro-serif: "Instrument Serif", Georgia, serif;
+  --intro-sans: "Instrument Sans", system-ui, sans-serif;
+}
+
+.ap-intro-curtain {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding:
+    max(1.5rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
+  background: var(--intro-ivory);
+  color: var(--intro-forest);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 800ms cubic-bezier(0.76, 0, 0.24, 1),
+    transform 800ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.ap-intro-curtain.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.ap-intro-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--intro-gold) 46%, transparent) 1px,
+    transparent 1.35px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(
+    circle 170px at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    #000 0,
+    transparent 100%
+  );
+  transition: opacity 450ms ease-in-out;
+}
+
+.ap-intro-curtain[data-pointer-active="true"] .ap-intro-spotlight {
+  opacity: 0.46;
+}
+
+.ap-intro-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 76rem);
+  text-align: center;
+}
+
+.ap-intro-title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  font-family: var(--intro-serif);
+  font-size: clamp(2.35rem, 11.5vw, 5.75rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ap-intro-title-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.ap-intro-title-rise {
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  animation: ap-intro-title-rise 1100ms cubic-bezier(0.2, 0.72, 0.24, 1) 3100ms both;
+}
+
+.ap-intro-letter {
+  display: inline-block;
+  color: var(--intro-forest);
+  transform: translate3d(0, 0, 0);
+  transition:
+    color 320ms ease-in-out,
+    transform 320ms ease-in-out;
+}
+
+.ap-intro-divider {
+  width: min(8rem, 25vw);
+  height: 1px;
+  margin: clamp(1.5rem, 4vw, 2.25rem) auto 0;
+  background: var(--intro-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: ap-intro-divider-grow 900ms cubic-bezier(0.2, 0.72, 0.24, 1) 3600ms both;
+}
+
+.ap-intro-support {
+  max-width: 35rem;
+  margin: clamp(1.25rem, 3.5vw, 1.875rem) auto 0;
+  color: color-mix(in srgb, var(--intro-forest) 76%, var(--intro-ivory));
+  font-family: var(--intro-sans);
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  animation: ap-intro-support-rise 850ms cubic-bezier(0.2, 0.72, 0.24, 1) 4200ms both;
+}
+
+@keyframes ap-intro-title-rise {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ap-intro-divider-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ap-intro-support-rise {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ap-intro-letter:hover {
+    color: var(--intro-gold);
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .ap-intro-curtain {
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .ap-intro-divider {
+    margin-top: 1.25rem;
+  }
+
+  .ap-intro-support {
+    max-width: 24rem;
+    margin-top: 1.125rem;
+    line-height: 1.7;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ap-intro-spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-intro-curtain {
+    transition: none;
+  }
+
+  .ap-intro-title-rise,
+  .ap-intro-letter,
+  .ap-intro-divider,
+  .ap-intro-support {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ap-intro-spotlight {
+    display: none;
+  }
+}

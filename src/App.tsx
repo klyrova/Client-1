@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect } from 'react';
+import { lazy, Suspense, useCallback, useLayoutEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -6,6 +6,7 @@ import { RequireAdmin } from './components/guards/RequireAdmin';
 import { RequireStudent } from './components/guards/RequireStudent';
 import { PublicLayout } from './components/layouts/PublicLayout';
 import { RouteLoadingFallback } from './components/RouteLoadingFallback';
+import { IntroCurtain } from './components/IntroCurtain';
 
 import { HomePage } from './pages/public/HomePage';
 
@@ -137,77 +138,86 @@ function RouteScrollManager() {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
+  const completeIntro = useCallback(() => setShowIntro(false), []);
+
   return (
     <BrowserRouter>
-      <RouteScrollManager />
-      <ToastProvider>
-        <AuthProvider>
-          <Routes>
-            {/* Public & student routes */}
-            <Route element={<PublicLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/courses" element={<CoursesPage />} />
-              <Route path="/colleges" element={<CollegesPage />} />
-              <Route path="/colleges/:slug" element={<CollegeDetailPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
+      <div inert={showIntro} aria-hidden={showIntro}>
+        <RouteScrollManager />
+        <ToastProvider>
+          <AuthProvider>
+            <Routes>
+              {/* Public & student routes */}
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/courses" element={<CoursesPage />} />
+                <Route path="/colleges" element={<CollegesPage />} />
+                <Route path="/colleges/:slug" element={<CollegeDetailPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
 
-              <Route element={<RequireStudent />}>
-                <Route path="/saved" element={<SavedPage />} />
-                <Route path="/compare" element={<ComparePage />} />
-                <Route path="/counselling" element={<CounsellingPage />} />
+                <Route element={<RequireStudent />}>
+                  <Route path="/saved" element={<SavedPage />} />
+                  <Route path="/compare" element={<ComparePage />} />
+                  <Route path="/counselling" element={<CounsellingPage />} />
+                </Route>
+
+                <Route path="*" element={<PageShell title="Page Not Found" />} />
               </Route>
 
-              <Route path="*" element={<PageShell title="Page Not Found" />} />
-            </Route>
-
-            {/* Auth routes */}
-            <Route
-              element={
-                <Suspense fallback={<RouteLoadingFallback />}>
-                  <AuthLayout />
-                </Suspense>
-              }
-            >
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/signup" element={<SignupPage />} />
-              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-              <Route path="/reset-password" element={<ResetPasswordPage />} />
-              <Route path="/admin/login" element={<AdminLoginPage />} />
-            </Route>
-
-            {/* Admin routes (profiles.role = 'admin' required) */}
-            <Route element={<RequireAdmin />}>
+              {/* Auth routes */}
               <Route
                 element={
                   <Suspense fallback={<RouteLoadingFallback />}>
-                    <AdminLayout />
+                    <AuthLayout />
                   </Suspense>
                 }
               >
-                <Route
-                  path="/admin"
-                  element={<Navigate to="/admin/overview" replace />}
-                />
-                <Route path="/admin/overview" element={<AdminOverviewPage />} />
-                <Route path="/admin/colleges" element={<AdminCollegesPage />} />
-                <Route path="/admin/colleges/new" element={<AdminNewCollegePage />} />
-                <Route
-                  path="/admin/colleges/:id"
-                  element={<AdminCollegeDetailPage />}
-                />
-                <Route path="/admin/courses" element={<AdminCoursesPage />} />
-                <Route path="/admin/users" element={<AdminUsersPage />} />
-                <Route
-                  path="/admin/counsellors"
-                  element={<AdminCounsellorsPage />}
-                />
-                <Route path="/admin/requests" element={<AdminRequestsPage />} />
-                <Route path="/admin/content" element={<AdminContentPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/signup" element={<SignupPage />} />
+                <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/reset-password" element={<ResetPasswordPage />} />
+                <Route path="/admin/login" element={<AdminLoginPage />} />
               </Route>
-            </Route>
-          </Routes>
-        </AuthProvider>
-      </ToastProvider>
+
+              {/* Admin routes (profiles.role = 'admin' required) */}
+              <Route element={<RequireAdmin />}>
+                <Route
+                  element={
+                    <Suspense fallback={<RouteLoadingFallback />}>
+                      <AdminLayout />
+                    </Suspense>
+                  }
+                >
+                  <Route
+                    path="/admin"
+                    element={<Navigate to="/admin/overview" replace />}
+                  />
+                  <Route path="/admin/overview" element={<AdminOverviewPage />} />
+                  <Route path="/admin/colleges" element={<AdminCollegesPage />} />
+                  <Route
+                    path="/admin/colleges/new"
+                    element={<AdminNewCollegePage />}
+                  />
+                  <Route
+                    path="/admin/colleges/:id"
+                    element={<AdminCollegeDetailPage />}
+                  />
+                  <Route path="/admin/courses" element={<AdminCoursesPage />} />
+                  <Route path="/admin/users" element={<AdminUsersPage />} />
+                  <Route
+                    path="/admin/counsellors"
+                    element={<AdminCounsellorsPage />}
+                  />
+                  <Route path="/admin/requests" element={<AdminRequestsPage />} />
+                  <Route path="/admin/content" element={<AdminContentPage />} />
+                </Route>
+              </Route>
+            </Routes>
+          </AuthProvider>
+        </ToastProvider>
+      </div>
+      {showIntro && <IntroCurtain onComplete={completeIntro} />}
     </BrowserRouter>
   );
 }

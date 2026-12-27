@@ -1,6 +1,6 @@
 import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ChevronDown, Database, Menu, X } from 'lucide-react';
+import { ChevronDown, Database, Menu, Phone, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { AnnouncementMarquee } from '../AnnouncementMarquee';
 import { BrandMark } from '../BrandMark';
@@ -9,6 +9,7 @@ import { SupabaseConnectModal } from '../SupabaseConnectModal';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { PageTransition, Presence } from '../motion/MotionPrimitives';
 import { RouteLoadingFallback } from '../RouteLoadingFallback';
+import { WhatsAppFloatingButton } from '../WhatsAppFloatingButton';
 
 export function PublicLayout() {
   const { user, fullName, isAdmin, signOut } = useAuth();
@@ -33,15 +34,15 @@ export function PublicLayout() {
       {/* Sticky dark navy navbar + announcement marquee */}
       <div className="sticky top-0 z-40">
       <header className="relative z-20 border-b border-[#e8e6df] bg-[#fdfcf8]/95 text-[#1b1d20] backdrop-blur-xl">
-        <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
+        <div className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between gap-2 px-3 sm:h-[76px] sm:gap-4 sm:px-4 md:px-6">
           <Link
             to="/"
-            className="flex min-h-[44px] min-w-0 items-center gap-2 md:min-h-0 md:shrink lg:shrink-0 lg:gap-2.5"
+            className="flex min-h-[44px] min-w-0 shrink items-center gap-1.5 md:min-h-0 md:shrink-0 md:gap-2 lg:gap-2.5"
           >
-            <BrandMark className="h-9 w-9 shrink-0" />
-            <span className="font-display text-xs leading-[1.05] font-bold tracking-tight text-[#242629] sm:text-sm md:text-[13px] lg:text-[15px]">
+            <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+            <span className="min-w-0 whitespace-nowrap font-display text-[11px] leading-[1.05] font-bold tracking-tight text-[#242629] sm:text-sm md:text-[13px] lg:text-[15px]">
               <span className="block">Arthaprakriya</span>
-              <span className="mt-1 block text-[8px] font-medium tracking-normal text-[#575a60] sm:text-[9px] lg:text-[10px]">
+              <span className="mt-1 block text-[8px] font-medium tracking-normal text-[#575a60] max-[380px]:hidden sm:text-[9px] lg:text-[10px]">
                 Advisors LLP
               </span>
             </span>
@@ -114,16 +115,6 @@ export function PublicLayout() {
             >
               Courses
             </Link>
-            <Link
-              to="/counselling"
-              className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out lg:px-5 ${
-                pathname === '/counselling'
-                  ? 'bg-[#111827] text-white shadow-sm'
-                  : 'text-[#5f6269] hover:bg-[#f1f2f4] hover:text-[#111827]'
-              }`}
-            >
-              Request Counselling
-            </Link>
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-2.5">
@@ -135,6 +126,16 @@ export function PublicLayout() {
                 Admin
               </Link>
             )}
+            <Link
+              to="/counselling"
+              className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-[#101c2b] py-1 pl-1 pr-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#1b3146] max-[380px]:gap-1 max-[380px]:px-2 sm:min-h-10 sm:pr-3.5 sm:text-xs"
+            >
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#f5ad18]/70 text-[#f5ad18] max-[380px]:hidden sm:h-8 sm:w-8">
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <span className="whitespace-nowrap">Free counselling</span>
+              <span className="h-2 w-2 rounded-full bg-[#f5ad18]" aria-hidden="true" />
+            </Link>
             {user ? (
               <>
                 <button
@@ -169,20 +170,7 @@ export function PublicLayout() {
                   >
                     Login
                   </Link>
-                  <Link
-                    to="/signup"
-                    className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-5 py-2.5 text-sm font-bold text-[#17191d] shadow-[0_5px_16px_rgba(243,167,18,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb51e]"
-                  >
-                    Sign up →
-                  </Link>
                 </div>
-                <Link
-                  to="/signup"
-                  className="ap-btn whitespace-nowrap rounded-full bg-[#f3a712] px-4 py-2 text-sm font-bold text-[#17191d] md:hidden"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Sign up →
-                </Link>
                 <button
                   type="button"
                   aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -269,13 +257,6 @@ export function PublicLayout() {
                 >
                   Courses
                 </NavLink>
-                <NavLink
-                  to="/counselling"
-                  className={mobileLinkClass}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Request Counselling
-                </NavLink>
                 <div className="mt-2 flex flex-col gap-2 border-t border-[#e8e6df] pt-3">
                   {isAdmin && (
                     <Link
@@ -288,20 +269,13 @@ export function PublicLayout() {
                   )}
 
                   {!user && (
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 gap-2.5">
                       <Link
                         to="/login"
                         className="ap-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#d5d7dc] bg-white px-4 py-2 text-sm font-semibold text-[#34363b] transition-colors hover:bg-[#f2f3f5]"
                         onClick={() => setMenuOpen(false)}
                       >
                         Login
-                      </Link>
-                      <Link
-                        to="/signup"
-                        className="ap-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#f3a712] px-4 py-2 text-sm font-semibold text-[#17191d] transition-colors hover:bg-[#ffb51e]"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        Sign up
                       </Link>
                     </div>
                   )}
@@ -316,7 +290,7 @@ export function PublicLayout() {
       <AnnouncementMarquee />
       </div>
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <Suspense fallback={<RouteLoadingFallback />}>
           <PageTransition
             transitionKey={pathname}
@@ -379,6 +353,7 @@ export function PublicLayout() {
         </div>
       </footer>
 
+      <WhatsAppFloatingButton isHomePage={pathname === '/'} />
       <SupabaseConnectModal isOpen={supabaseModalOpen} onClose={() => setSupabaseModalOpen(false)} />
     </div>
   );

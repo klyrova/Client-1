@@ -286,31 +286,27 @@ export interface AdminRequestRecord {
   state: string;
   message: string;
   status: string;
-  counsellorId: string;
-  counsellorName: string;
   createdAt: string;
   consentAt: string;
 }
 
 export async function fetchAdminRequests(): Promise<{
   requests: AdminRequestRecord[];
-  counsellors: { id: string; name: string }[];
   error: string | null;
 }> {
   if (!supabase) {
-    return { requests: [], counsellors: [], error: 'Supabase is not configured.' };
+    return { requests: [], error: 'Supabase is not configured.' };
   }
 
-  const [reqRes, profilesRes, counsellorsRes, coursesRes, statesRes] = await Promise.all([
+  const [reqRes, profilesRes, coursesRes, statesRes] = await Promise.all([
     supabase.from('counselling_requests').select('*'),
     supabase.from('profiles').select('*'),
-    supabase.from('counsellors').select('*'),
     supabase.from('courses').select('*'),
     supabase.from('states').select('*'),
   ]);
 
   if (reqRes.error) {
-    return { requests: [], counsellors: [], error: reqRes.error.message };
+    return { requests: [], error: reqRes.error.message };
   }
 
   const profileById: Record<string, { name: string; phone: string }> = {};
@@ -336,19 +332,10 @@ export async function fetchAdminRequests(): Promise<{
     if (id) stateById[id] = asString(r.name ?? r.state_name);
   }
 
-  const counsellors: { id: string; name: string }[] = ((counsellorsRes.data ?? []) as GenericRow[])
-    .map((r) => ({ id: asString(r.id), name: asString(r.name ?? r.full_name) }))
-    .filter((c) => c.id && c.name)
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  const counsellorById: Record<string, string> = {};
-  for (const c of counsellors) counsellorById[c.id] = c.name;
-
   const requests: AdminRequestRecord[] = ((reqRes.data ?? []) as GenericRow[])
     .map((row) => {
       const userId = asString(row.user_id);
       const prof = profileById[userId];
-      const counsellorId = asString(row.counsellor_id ?? row.assigned_counsellor_id);
       const courseId = asString(row.course_id);
       const stateId = asString(row.state_id);
       return {
@@ -361,8 +348,6 @@ export async function fetchAdminRequests(): Promise<{
         state: asString(row.state) || stateById[stateId] || '',
         message: asString(row.message),
         status: asString(row.status) || 'new',
-        counsellorId,
-        counsellorName: counsellorById[counsellorId] || '',
         createdAt: asString(row.created_at),
         consentAt: asString(row.consent_at),
       };
@@ -370,24 +355,51 @@ export async function fetchAdminRequests(): Promise<{
     .filter((r) => r.id)
     .sort((a, b) => Date.parse(b.createdAt || '0') - Date.parse(a.createdAt || '0'));
 
-  return { requests, counsellors, error: null };
+  return { requests, error: null };
 }
 
 export async function updateAdminRequest(
   id: string,
-  updates: { status?: string; counsellorId?: string },
+  updates: { status: string },
 ): Promise<{ error: string | null }> {
   if (!supabase) return { error: 'Supabase is not configured.' };
-  const payload: Record<string, unknown> = {};
-  if (updates.status !== undefined) payload.status = updates.status;
-  if (updates.counsellorId !== undefined) {
-    payload.counsellor_id = updates.counsellorId || null;
-  }
   const { error } = await supabase
     .from('counselling_requests')
-    .update(payload)
+    .update({ status: updates.status })
     .eq('id', id);
   return { error: error ? error.message : null };
+}
+
+export async function deleteAdminRequest(id: string): Promise<{ error: string | null }> {
+  if (!supabase) return { error: 'Supabase is not configured.' };
+  const { data, error } = await supabase
+    .from('counselling_requests')
+    .delete()
+    .eq('id', id)
+    .select('id');
+  if (error) return { error: error.message };
+  if (!data?.length) return { error: 'Request was not found or could not be deleted.' };
+  return { error: null };
+}
+
+export async function deleteAllAdminRequests(): Promise<{
+  deletedCount: number;
+  error: string | null;
+}> {
+  if (!supabase) {
+    return { deletedCount: 0, error: 'Supabase is not configured.' };
+  }
+  const { data, error, count } = await supabase
+    .from('counselling_requests')
+    .delete({ count: 'exact' })
+    .not('id', 'is', 'null')
+    .select('id');
+  if (error) return { deletedCount: 0, error: error.message };
+  const deletedCount = count ?? data?.length ?? 0;
+  if (!deletedCount) {
+    return { deletedCount: 0, error: 'No counselling requests were deleted.' };
+  }
+  return { deletedCount, error: null };
 }
 
 /* -------------------------------------------------------------------------- */
