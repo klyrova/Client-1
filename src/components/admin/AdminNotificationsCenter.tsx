@@ -335,7 +335,7 @@ export function AdminNotificationsCenter() {
           <button
             type="button"
             onClick={() => void handleEnableSound()}
-            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 md:min-h-[36px] md:border-gold-border md:bg-gold-soft md:px-3 md:text-ink md:hover:bg-gold/25"
+            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 md:min-h-[36px] md:border-[var(--color-gold-border)] md:bg-[var(--color-gold-soft)] md:px-3 md:text-[var(--color-ink)] md:hover:bg-[var(--color-gold]/25)"
           >
             <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Enable sound</span>
@@ -378,7 +378,7 @@ export function AdminNotificationsCenter() {
         >
           <Bell className="h-5 w-5 md:h-4 md:w-4" aria-hidden="true" />
           {unreadCount > 0 && (
-            <span className="absolute right-1 top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[10px] leading-[18px] font-bold text-navy tabular-nums md:-right-1.5 md:-top-1.5">
+            <span className="absolute right-1 top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--color-gold)] px-1 text-[10px] leading-[18px] font-bold text-[var(--color-bg)] tabular-nums md:-right-1.5 md:-top-1.5">
               {unreadCount > 99 ? '99+' : unreadCount}
             </span>
           )}
@@ -396,7 +396,7 @@ export function AdminNotificationsCenter() {
                   Notifications
                 </h2>
                 {unreadCount > 0 && (
-                  <span className="rounded-full border border-gold-border bg-gold-soft px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums">
+                  <span className="rounded-full border border-[var(--color-gold-border)] bg-[var(--color-gold-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-ink)] tabular-nums">
                     {unreadCount} new
                   </span>
                 )}

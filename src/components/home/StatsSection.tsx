@@ -95,7 +95,7 @@ export function StatsSection() {
     <section
       ref={sectionRef}
       aria-label="Arthaprakriya at a glance"
-      className="w-full bg-gradient-to-r from-[#09131f] via-[#101c2b] to-[#13263a] text-center"
+      className="w-full bg-gradient-to-r from-[var(--color-surface)] via-[#13263a] to-[var(--color-bg)] text-center"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-7 px-4 py-9 sm:px-6 md:gap-y-9 md:py-11 lg:grid-cols-4 lg:gap-y-0 lg:py-12">
         {STATISTICS.map((statistic, index) => (

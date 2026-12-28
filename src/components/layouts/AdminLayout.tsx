@@ -45,7 +45,7 @@ export function AdminLayout() {
       : 'flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white md:min-h-0';
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-navy text-white">
+    <div className="flex h-full flex-col bg-[var(--color-bg)] text-[var(--color-ink)]">
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4">
         <Link
           to="/admin/overview"

@@ -305,8 +305,8 @@ export function CollegeEditor({ collegeId }: CollegeEditorProps) {
     form.status === 'published'
       ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
       : form.status === 'archived'
-        ? 'border-line bg-canvas text-ink-subtle'
-        : 'border-gold-border bg-gold-soft text-ink';
+        ? 'border-line bg-[var(--color-surface)] text-[var(--color-muted)]'
+        : 'border-[var(--color-gold-border)] bg-[var(--color-gold-soft)] text-[var(--color-ink)]';
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-10">

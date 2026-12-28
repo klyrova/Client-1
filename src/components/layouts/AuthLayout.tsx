@@ -200,7 +200,7 @@ export function AuthLayout() {
       </main>
 
       {/* Stacked mobile footer matching PDF */}
-      <footer className="bg-navy text-white md:hidden">
+      <footer className="bg-[var(--color-bg)] text-[var(--color-ink)] md:hidden">
         <div className="mx-auto w-full max-w-6xl px-5 py-10">
           <div className="grid grid-cols-1 gap-8">
             <div className="space-y-3">

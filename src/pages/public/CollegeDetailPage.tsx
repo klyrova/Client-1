@@ -155,7 +155,7 @@ export function CollegeDetailPage() {
 
       {/* Hero summary card (public) */}
       <section className="mt-3 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs md:mt-5">
-        <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#0D1B2A] via-[#1B3047] to-[#28435F] md:h-72">
+        <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[var(--color-bg)] via-[#101c2b] to-[var(--color-surface)] md:h-72">
           <FallbackImage
             src={summary.coverUrl}
             alt={summary.name}

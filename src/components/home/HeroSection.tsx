@@ -20,7 +20,7 @@ export function HeroSection() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/25 via-transparent to-white/15"
+        className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/25 via-transparent to-[var(--color-bg)]/15"
       />
       <div
         aria-hidden="true"
@@ -32,7 +32,7 @@ export function HeroSection() {
           <p className="text-xs font-bold tracking-[0.18em] text-[#7a5a18] uppercase">
             College guidance, made clear
           </p>
-          <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.65rem,6.1vw,5rem)] leading-[0.98] font-bold tracking-[-0.045em] text-[#0d1b2a]">
+          <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.65rem,6.1vw,5rem)] leading-[0.98] font-bold tracking-[-0.045em] text-[var(--color-ink)]">
             Clear guidance for choosing the right <span className="text-[#b87908]">college</span> and course.
           </h1>
 
@@ -47,7 +47,7 @@ export function HeroSection() {
                 type="search"
                 name="q"
                 placeholder="Search colleges, courses, or cities…"
-                className="w-full min-h-12 pl-10 pr-4 rounded-full border border-white/80 bg-white/75 text-sm text-[#0d1b2a] placeholder:text-ink-subtle focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                className="w-full min-h-12 pl-10 pr-4 rounded-full border border-white/80 bg-white/75 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--color-gold)]"
               />
             </div>
             <Link

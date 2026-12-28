@@ -1,41 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core brand palette extracted from Arthaprakriya Advisors LLP design */
-  --color-navy: #0d1b2a;
-  --color-navy-hover: #16293e;
-  --color-navy-deep: #09131f;
-
-  --color-gold: #f2a91e;
-  --color-gold-hover: #dd9712;
-  --color-gold-soft: #fdf3df;
-  --color-gold-border: #f0dec0;
-
-  --color-canvas: #f9f8f5;
-  --color-surface: #ffffff;
-  --color-marquee: #fbf2e1;
-  --color-marquee-border: #ede0c6;
-
-  --color-line: #e6e3dc;
-  --color-line-subtle: #eeece6;
-
-  --color-ink: #0d1b2a;
-  --color-ink-muted: #4b5968;
-  --color-ink-subtle: #647180;
-
-  /* Typography */
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-
-  /* Consistent radii */
   --radius-card: 0.875rem;
   --radius-control: 0.5rem;
+
+  --color-bg: #0B0D12;
+  --color-surface: #151922;
+  --color-ink: #F5F3EE;
+  --color-muted: #A7ADBA;
+  --color-gold: #C9A45C;
+  --color-gold-border: #C9A45C;
+  --color-gold-soft: #C9A45C;
+
+  --font-display: "Instrument Serif", serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
+    background-color: var(--color-bg);
     color: var(--color-ink);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -57,6 +41,15 @@
 }
 
 :root {
+  --ap-bg: #0B0D12;
+  --ap-surface: #151922;
+  --ap-text: #F5F3EE;
+  --ap-text-muted: #A7ADBA;
+  --ap-gold: #C9A45C;
+
+  --font-display: "Instrument Serif", serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+
   --ap-motion-fast: 150ms;
   --ap-motion-enter: 220ms;
   --ap-ease-enter: cubic-bezier(0.2, 0, 0, 1);

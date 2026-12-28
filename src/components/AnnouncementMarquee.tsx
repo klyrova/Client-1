@@ -132,7 +132,7 @@ export function AnnouncementMarquee() {
       onPointerUp={() => setIsTouchPaused(false)}
       onPointerCancel={() => setIsTouchPaused(false)}
       onPointerLeave={() => setIsTouchPaused(false)}
-      className="ap-marquee-group overflow-hidden border-b border-[#1c3045] bg-[#09131f]"
+      className="ap-marquee-group overflow-hidden border-b border-[var(--color-muted)] bg-[var(--color-surface)]"
     >
       {isLoading ? (
         <div className="mx-auto flex h-9 w-full max-w-6xl items-center justify-center px-4 sm:px-6">
