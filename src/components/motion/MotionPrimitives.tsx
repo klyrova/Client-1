@@ -560,38 +560,43 @@ export function TypewriterText({
   className?: string;
 }) {
   const [displayed, setDisplayed] = useState(() => prefersReducedMotion() ? text : '');
-  const [isDone, setIsDone] = useState(() => prefersReducedMotion());
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
+
     let timeout: NodeJS.Timeout;
-    let interval: NodeJS.Timeout;
+    const currentText = text;
 
-    timeout = setTimeout(() => {
-      let index = 0;
-      interval = setInterval(() => {
-        if (index < text.length) {
-          setDisplayed(text.slice(0, index + 1));
-          index++;
-        } else {
-          clearInterval(interval);
-          setIsDone(true);
+    const handleTyping = () => {
+      if (!isDeleting) {
+        setDisplayed(currentText.substring(0, displayed.length + 1));
+        if (displayed === currentText) {
+          timeout = setTimeout(() => setIsDeleting(true), 2400);
+          return;
         }
-      }, speed);
-    }, delay);
-
-    return () => {
-      clearTimeout(timeout);
-      clearInterval(interval);
+      } else {
+        setDisplayed(currentText.substring(0, displayed.length - 1));
+        if (displayed === '') {
+          setIsDeleting(false);
+          setLoopNum((n) => n + 1);
+          timeout = setTimeout(() => {}, 600);
+          return;
+        }
+      }
     };
-  }, [text, speed, delay]);
+
+    const typingSpeed = isDeleting ? speed / 1.8 : speed;
+    timeout = setTimeout(handleTyping, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [displayed, isDeleting, text, speed, loopNum]);
 
   return (
     <span className={className}>
       {displayed}
-      {!isDone && (
-        <span className="inline-block h-[0.9em] w-[2px] translate-y-[2px] bg-[#C05833] animate-pulse ml-0.5" aria-hidden="true" />
-      )}
+      <span className="inline-block h-[0.9em] w-[2px] translate-y-[2px] bg-[#C05833] animate-pulse ml-0.5" aria-hidden="true" />
     </span>
   );
 }
