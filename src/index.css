@@ -1,35 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core brand palette extracted from Arthaprakriya Advisors LLP design */
-  --color-navy: #0d1b2a;
-  --color-navy-hover: #16293e;
-  --color-navy-deep: #09131f;
+  /* Core brand palette extracted from Arthaprakriya Editorial Advisory & reference image */
+  --color-emerald: #0F4C45;
+  --color-emerald-deep: #00342F;
+  --color-emerald-obsidian: #0C1514;
+  --color-emerald-hover: #143D37;
 
-  --color-gold: #f2a91e;
-  --color-gold-hover: #dd9712;
-  --color-gold-soft: #fdf3df;
-  --color-gold-border: #f0dec0;
+  --color-copper: #C05833;
+  --color-copper-bright: #E17049;
+  --color-copper-soft: #FFEDE8;
+  --color-copper-border: #FFDBCF;
 
-  --color-canvas: #f9f8f5;
-  --color-surface: #ffffff;
-  --color-marquee: #fbf2e1;
-  --color-marquee-border: #ede0c6;
+  /* Backward compatibility aliases */
+  --color-navy: #0C1514;
+  --color-navy-hover: #143D37;
+  --color-navy-deep: #07100F;
 
-  --color-line: #e6e3dc;
-  --color-line-subtle: #eeece6;
+  --color-gold: #C05833;
+  --color-gold-hover: #E17049;
+  --color-gold-soft: #FFEDE8;
+  --color-gold-border: #FFDBCF;
 
-  --color-ink: #0d1b2a;
-  --color-ink-muted: #4b5968;
-  --color-ink-subtle: #647180;
+  --color-canvas: #F7FAF9;
+  --color-surface: #FFFFFF;
+  --color-marquee: #EFF5F3;
+  --color-marquee-border: #DBE5E2;
+
+  --color-line: #DBE5E2;
+  --color-line-subtle: #EFF5F3;
+
+  --color-ink: #141D1C;
+  --color-ink-muted: #404947;
+  --color-ink-subtle: #707977;
 
   /* Typography */
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Crimson Pro", Georgia, serif;
+  --font-sans: "Commissioner", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", monospace;
 
   /* Consistent radii */
-  --radius-card: 0.875rem;
-  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
 }
 
 @layer base {
