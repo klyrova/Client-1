@@ -42,7 +42,7 @@ export function PublicLayout() {
             <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
             <span className="min-w-0 whitespace-nowrap font-display text-[11px] leading-[1.05] font-bold tracking-tight text-[#242629] sm:text-sm md:text-[13px] lg:text-[15px]">
               <span className="block">Arthaprakriya</span>
-              <span className="mt-1 block text-[8px] font-medium tracking-normal text-[#575a60] max-[380px]:hidden sm:text-[9px] lg:text-[10px]">
+              <span className="mt-1 block text-[8px] font-medium tracking-normal text-[#575a60] sm:text-[9px] lg:text-[10px]">
                 Advisors LLP
               </span>
             </span>
