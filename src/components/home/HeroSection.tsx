@@ -22,7 +22,7 @@ export function HeroSection() {
           <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#C05833] uppercase">
             College guidance, made clear
           </p>
-          <h1 className="mt-3 max-w-[15ch] font-display text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.02] font-bold tracking-tight text-[#141D1C]">
+          <h1 className="mt-3 max-w-[15ch] font-display text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.02] font-bold tracking-tight text-[#141D1C] min-h-[7.5rem] sm:min-h-[9rem] md:min-h-[11rem]">
             <TypewriterText text="Clear guidance for choosing the right college and course." speed={28} delay={150} />
           </h1>
 
