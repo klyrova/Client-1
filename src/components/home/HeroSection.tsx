@@ -1,7 +1,18 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Search } from 'lucide-react';
 
 export function HeroSection() {
+  const navigate = useNavigate();
+
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const query = formData.get('q') as string;
+    if (query.trim()) {
+      navigate(`/colleges?search=${encodeURIComponent(query.trim())}`);
+    }
+  };
+
   return (
     <section
       className="ap-hero-shell relative isolate flex min-h-[max(34rem,calc(100svh-8rem))] items-center overflow-hidden bg-[#cfe4fb] bg-cover bg-[position:72%_center] py-8 md:min-h-[max(38rem,calc(100svh-8.5rem))] md:bg-center md:py-16"
@@ -29,7 +40,16 @@ export function HeroSection() {
             Structured, data-backed counselling for Indian students and parents—helping you compare cutoffs, fees, and career outcomes with calm clarity.
           </p>
 
-          <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <form onSubmit={handleSearch} className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" aria-hidden="true" />
+              <input
+                type="search"
+                name="q"
+                placeholder="Search colleges, courses, or cities…"
+                className="w-full min-h-12 pl-10 pr-4 rounded-full border border-white/80 bg-white/75 text-sm text-[#0d1b2a] placeholder:text-ink-subtle focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              />
+            </div>
             <Link
               to="/colleges"
               className="ap-btn inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-semibold text-navy shadow-[0_10px_24px_rgba(242,169,30,0.24)] transition-all hover:bg-gold-hover sm:w-auto"
@@ -43,7 +63,7 @@ export function HeroSection() {
             >
               Talk to a counsellor
             </Link>
-          </div>
+          </form>
         </div>
       </div>
     </section>

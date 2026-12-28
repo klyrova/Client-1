@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 import './IntroCurtain.css';
 
 const TITLE = 'Your next chapter';
@@ -14,6 +15,11 @@ export function IntroCurtain({ onComplete }: IntroCurtainProps) {
   const pointerFrameRef = useRef<number | null>(null);
   const pointerPositionRef = useRef({ x: 0, y: 0 });
   const [isLeaving, setIsLeaving] = useState(false);
+
+  const handleSkip = () => {
+    setIsLeaving(true);
+    window.setTimeout(onComplete, EXIT_DURATION_MS);
+  };
 
   useEffect(() => {
     let completeTimer = 0;
@@ -81,6 +87,13 @@ export function IntroCurtain({ onComplete }: IntroCurtainProps) {
         <p className="ap-intro-support">
           Take a breath. Your next chapter begins with a clear choice.
         </p>
+        <button
+          type="button"
+          onClick={handleSkip}
+          className="ap-intro-skip inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2 text-sm font-medium text-white hover:bg-white/20 transition-all backdrop-blur-sm"
+        >
+          Skip <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
       </main>
     </div>
   );

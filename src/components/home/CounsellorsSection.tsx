@@ -67,9 +67,13 @@ export function CounsellorsSection({ counsellors, isLoading, configured }: Couns
                     <h3 className="truncate font-display text-base font-bold text-ink">
                       {counsellor.name}
                     </h3>
-                    <p className="mt-1 text-xs text-ink-muted">
-                      {counsellor.designation || 'Senior Advisor'}
-                    </p>
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                        Verified
+                      </span>
+                      <span className="text-xs text-ink-muted">{counsellor.designation || 'Senior Advisor'}</span>
+                    </div>
                   </div>
                 </div>
                 {counsellor.workPhone && (

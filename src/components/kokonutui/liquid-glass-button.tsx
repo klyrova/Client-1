@@ -20,8 +20,8 @@ import {
 import { cn } from "@/src/lib/utils";
 
 const DONE_MS = 1600;
-const BLINK = "#bbf7d0"; // light green
-const BLINK_TEXT = "#14532d"; // dark green, readable on the blink
+const BLINK = "#fde68a"; // light gold
+const BLINK_TEXT = "#713f12"; // dark gold, readable on the blink
 
 export interface LiquidGlassAction {
   id: string;
@@ -156,7 +156,7 @@ export default function LiquidGlassButton({
         aria-controls={open ? menuId : undefined}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green-700 px-5 text-white shadow-md outline-none hover:bg-green-800 focus-visible:bg-green-800"
+        className="flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-5 text-navy shadow-[0_10px_24px_rgba(242,169,30,0.24)] outline-none hover:bg-gold-hover focus-visible:bg-gold-hover"
         onClick={() => {
           blink();
           setDone(null);
@@ -178,7 +178,7 @@ export default function LiquidGlassButton({
         <div
           aria-label={label}
           className={cn(
-            "absolute rounded-3xl bg-green-50 p-1.5 text-green-950 shadow-lg",
+            "absolute rounded-3xl bg-gold-soft p-1.5 text-navy shadow-lg",
             side === "top" ? "bottom-full mb-2" : "top-full mt-2",
             ALIGN[align]
           )}
@@ -188,7 +188,7 @@ export default function LiquidGlassButton({
         >
           {actions.map((action, i) => (
             <button
-              className="flex h-11 w-full cursor-pointer items-center gap-3 rounded-[18px] px-3.5 text-left outline-none hover:bg-green-200 focus:bg-green-200"
+              className="flex h-11 w-full cursor-pointer items-center gap-3 rounded-[18px] px-3.5 text-left outline-none hover:bg-gold-soft focus:bg-gold-soft"
               key={action.id}
               onClick={() => pick(action)}
               ref={(element) => {
