@@ -547,3 +547,52 @@ export function SlidingTabs({
     </div>
   );
 }
+
+export function TypewriterText({
+  text,
+  speed = 35,
+  delay = 200,
+  className = '',
+}: {
+  text: string;
+  speed?: number;
+  delay?: number;
+  className?: string;
+}) {
+  const [displayed, setDisplayed] = useState(() => prefersReducedMotion() ? text : '');
+  const [isDone, setIsDone] = useState(() => prefersReducedMotion());
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let timeout: NodeJS.Timeout;
+    let interval: NodeJS.Timeout;
+
+    timeout = setTimeout(() => {
+      let index = 0;
+      interval = setInterval(() => {
+        if (index < text.length) {
+          setDisplayed(text.slice(0, index + 1));
+          index++;
+        } else {
+          clearInterval(interval);
+          setIsDone(true);
+        }
+      }, speed);
+    }, delay);
+
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
+  }, [text, speed, delay]);
+
+  return (
+    <span className={className}>
+      {displayed}
+      {!isDone && (
+        <span className="inline-block h-[0.9em] w-[2px] translate-y-[2px] bg-[#C05833] animate-pulse ml-0.5" aria-hidden="true" />
+      )}
+    </span>
+  );
+}
+

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { TypewriterText } from '../motion/MotionPrimitives';
 
 export function HeroSection() {
   return (
@@ -22,7 +23,7 @@ export function HeroSection() {
             College guidance, made clear
           </p>
           <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.98] font-bold tracking-tight text-[#141D1C]">
-            Clear guidance for choosing the right <span className="text-[#C05833] italic">college</span> and course.
+            <TypewriterText text="Clear guidance for choosing the right college and course." speed={28} delay={150} />
           </h1>
 
           <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-[#404947] sm:text-lg">
